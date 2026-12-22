@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدار العلوم — المنصة العلمية للمرحلة الثانوية</title>
+<meta name="description" content="مدار العلوم — منصة تعليمية وقفية لطلاب المرحلة الثانوية في السعودية">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/madar.css">
+<link rel="stylesheet" href="css/khwarizmi.css">
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<header><div class="w"><div class="hd">
+<button class="brand" data-h="" aria-label="الصفحة الرئيسية"><span class="lg" id="lg"></span><span><span class="bn" id="bn"></span><span class="bt" id="bt"></span></span></button>
+<span class="ha"><button class="btn p" id="lb">تسجيل الدخول</button><button id="th" aria-label="تبديل المظهر">◐</button><a class="lab" id="lab" hidden href="https://chemistry-ramzi-lab.vercel.app/" target="_blank" rel="noopener" title="مختبر الكيمياء" aria-label="مختبر الكيمياء — موقع تفاعلي"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 10a1.6 1.6 0 0 0 1.4 2.3h12.2a1.6 1.6 0 0 0 1.4-2.3L14 9V3M7.5 15h9"/></svg><span>مختبر الكيمياء</span></a></span></div>
+<nav class="cr" id="cr" aria-label="مسار التنقل"></nav></div></header>
+<div class="w"><main id="app"></main></div>
+<section class="pr" id="mx" hidden><div class="w"><div class="pbar"><button class="btn" id="px-back">→ العودة إلى المقرر</button><span>عالم الخوارزمي</span></div><div class="mx"><main class="wrap" id="mx-app"></main></div></div></section>
+<footer class="ft"><div class="fk">مشروع وقفي للطلاب</div><p class="fn">بمبادرة <b>رمزي</b> وبشراكة مع الأستاذ <b>هاني القرشي</b>، معلم الكيمياء</p><a class="gh" href="https://github.com/RamziIahaq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m8 7-4 5 4 5M16 7l4 5-4 5M13.5 5l-3 14"/></svg>GitHub · RamziIahaq</a><p class="fc">© 2026 مدار العلوم · جميع الحقوق محفوظة</p></footer>
+<div class="mx" id="mx-modal"></div>
+<dialog id="sh" aria-labelledby="st"><div class="dh"><b id="st">مشاركة</b><button class="btn" id="sx" aria-label="إغلاق">✕</button></div><div class="so" id="so"></div></dialog>
+<div id="ts" role="status"></div>
+<script>window.__MEM_ROUTE=true</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/math/config.js"></script>
+<script src="js/math/engine.js"></script>
+<script src="js/math/graph.js"></script>
+<script src="js/math/curriculum.js"></script>
+<script src="js/math/content.js"></script>
+<script src="js/math/skills.js"></script>
+<script src="js/math/lessons/a1-0.js"></script>
+<script src="js/math/lessons/a1-1.js"></script>
+<script src="js/math/lessons/a1-2.js"></script>
+<script src="js/math/lessons/a1-3.js"></script>
+<script src="js/math/lessons/a1-4.js"></script>
+<script src="js/math/lessons/a1-5.js"></script>
+<script src="js/math/lessons/a1-6.js"></script>
+<script src="js/math/lessons/a1-7.js"></script>
+<script src="js/math/lessons/a1-8.js"></script>
+<script src="js/math/lessons/a1-ch2.js"></script>
+<script src="js/math/lessons/a1-ch3.js"></script>
+<script src="js/math/lessons/a1-ch4.js"></script>
+<script src="js/math/lessons/a1-zfig.js"></script>
+<script src="js/math/lessons/a1-zz-deep1.js"></script>
+<script src="js/math/lessons/a1-zz-deep2.js"></script>
+<script src="js/math/lessons/a1-zz-deep3.js"></script>
+<script src="js/math/lessons/a1-zz-deep4.js"></script>
+<script src="js/math/lessons/a3-deep.js"></script>
+<script src="js/math/lessons/a4-deep.js"></script>
+<script src="js/math/lessons/b1.js"></script>
+<script src="js/math/lessons/b2.js"></script>
+<script src="js/math/lessons/b3.js"></script>
+<script src="js/math/lessons/b9-deep1.js"></script>
+<script src="js/math/lessons/b9-deep2.js"></script>
+<script src="js/math/lessons/b9-deep3.js"></script>
+<script src="js/math/lessons/b9-deep4.js"></script>
+<script src="js/math/lessons/1-1.js"></script>
+<script src="js/math/lessons/1-2.js"></script>
+<script src="js/math/lessons/1-3.js"></script>
+<script src="js/math/lessons/1-4.js"></script>
+<script src="js/math/lessons/1-5.js"></script>
+<script src="js/math/lessons/1-6.js"></script>
+<script src="js/math/lessons/2-1.js"></script>
+<script src="js/math/lessons/2-2.js"></script>
+<script src="js/math/lessons/2-3.js"></script>
+<script src="js/math/lessons/2-4.js"></script>
+<script src="js/math/lessons/2-5.js"></script>
+<script src="js/math/lessons/3-1.js"></script>
+<script src="js/math/lessons/3-2.js"></script>
+<script src="js/math/lessons/3-3.js"></script>
+<script src="js/math/lessons/3-4.js"></script>
+<script src="js/math/lessons/3-5.js"></script>
+<script src="js/math/lessons/3-6.js"></script>
+<script src="js/math/lessons/3-7.js"></script>
+<script src="js/math/lessons/3-8.js"></script>
+<script src="js/math/lessons/4-1.js"></script>
+<script src="js/math/lessons/4-2.js"></script>
+<script src="js/math/lessons/4-3.js"></script>
+<script src="js/math/lessons/4-4.js"></script>
+<script src="js/math/lessons/4-5.js"></script>
+<script src="js/math/lessons/4-6.js"></script>
+<script src="js/math/lessons/4-7.js"></script>
+<script src="js/math/db.js"></script>
+<script src="js/math/progress.js"></script>
+<script src="js/math/app.js"></script>
+<script src="js/madar.js"></script>
+</body>
+</html>
