@@ -13,8 +13,20 @@ phys:'0111110,1100011,1010101,1001001,1010101,1100011,0111110',bio:'0000111,0011
 scope:'0011000,0001100,0000110,0101100,0100000,0110010,1111111',planet:'0000011,0011101,0111110,1111111,0111110,1011100,1100000',
 cup:'1111111,1011101,1011101,0111110,0011100,0001000,0111110'};
 const svg=k=>`<svg class="px" viewBox="0 0 7 7" aria-hidden="true">${(PIX[k]||PIX.book).split(',').map((r,y)=>[...r].map((c,x)=>c=='1'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
+/* رسومات العوالم: كل صف من البكسلات نص، و# بكسل ملوّن */
+const ART={
+phys:{rocket:'...#...|..###..|..#.#..|..###..|.#####.|##.#.##|..#.#..',planet:'.....##|..###.#|.#####.|#######|.#####.|#.###..|##.....',magnet:'##...##|##...##|.......|##...##|##...##|###.###|.#####.',atom:'.#####.|##...##|#.#.#.#|#..#..#|#.#.#.#|##...##|.#####.',star:'...#...|...#...|..###..|#######|..###..|...#...|...#...'},
+math:{pi:'.......|#######|.#...#.|.#...#.|.#...#.|.#...#.|##...##',sigma:'#######|.#.....|..#....|...#...|..#....|.#.....|#######',ruler:'#......|##.....|#.#....|#..#...|#...#..|#....#.|#######',plus:'..###..|..###..|#######|#######|#######|..###..|..###..',root:'...####|...#...|...#...|...#...|#..#...|.#.#...|..#....'},
+chem:{flask:'..###..|...#...|...#...|..#.#..|.#...#.|#######|#######',tube:'#####..|.#.#...|.#.#...|.#.#...|.###...|.###...|..#....',molecule:'##.....|##.....|..#....|...##..|...##.#|.....##|.....##',beaker:'#.....#|#######|#.....#|#.....#|#######|#######|.#####.',bubble:'..###..|.#...#.|#.#...#|#.....#|#.....#|.#...#.|..###..'},
+bio:{dna:'#.....#|.#...#.|..###..|...#...|..###..|.#...#.|#.....#',leaf:'....###|..#####|.###.##|.##.###|##.###.|#.###..|#......',scope:'..##...|...##..|....##.|.#.##..|.#.....|.##..#.|#######',cell:'..###..|.#...#.|#..##.#|#.###.#|#..#..#|.#...#.|..###..',heart:'.##.##.|#######|#######|#######|.#####.|..###..|...#...'}};
+const art=a=>`<svg class="px" viewBox="0 0 7 7" aria-hidden="true">${a.split('|').map((r,y)=>[...r].map((c,x)=>c=='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
+const SAY={math:'دخلت عالم الأرقام والأشكال',phys:'انطلقت إلى فضاء الحركة والطاقة',chem:'أنت الآن داخل المختبر',bio:'استكشف أسرار الحياة'};
+/* لوحة علوية + رسومات خلفية على الأطراف */
+const scene=s=>`<div class="scene"><div class="row">${Object.values(ART[s]).map(art).join('')}</div><p>${SAY[s]}</p><div class="floor"></div></div>`;
+const decor=s=>s?Array.from({length:10},(_,i)=>`<span style="top:${8+Math.floor(i/2)*19}%;${i%2?'left':'right'}:${1+(i*3)%7}%;animation-delay:-${i*.7}s">${art(Object.values(ART[s])[i%5])}</span>`).join(''):'';
 const done=()=>{try{return JSON.parse(localStorage.getItem('mdr-done'))||{}}catch(e){return{}}};
 const S={math:{n:'الرياضيات',w:'عالم الخوارزمي',t:'دقّة الأرقام وجمال البرهان'},chem:{n:'الكيمياء',w:'مختبر جابر',t:'عالم جابر بن حيان: عناصر وتفاعلات'},phys:{n:'الفيزياء',w:'عالم ابن الهيثم',t:'الضوء والحركة والطاقة'},bio:{n:'الأحياء',w:'عالم ابن سينا',t:'نظام الحياة بتفاصيله'}};
+const CH={math:{n:'محمد الحربي',u:''},phys:{n:'أحمد الحربي',u:''},chem:{n:'أحمد الحربي',u:''},bio:{n:'محمد زيادة',u:''}};
 const G=[['g1','أولى ثانوي'],['g2','ثاني ثانوي'],['g3','ثالث ثانوي']],T=[['t1','الفصل الأول'],['t2','الفصل الثاني']];
 /* المقررات: ts = الترمات التي يُدرَّس فيها الكتاب، o = عدد فصول الكتب السابقة (لترقيم الفصول) */
 const BK=[
@@ -26,9 +38,9 @@ const BK=[
 {id:'p1',s:'phys',g:'g1',ts:['t2'],n:'فيزياء 1',ch:['مدخل إلى علم الفيزياء','تمثيل الحركة','الحركة المتسارعة','القوى في بُعد واحد','القوى في بُعدين','الحركة في بُعدين']},
 {id:'m21',s:'math',g:'g2',ts:['t1'],n:'رياضيات 2-1',ch:['الدوال والمتباينات','المصفوفات','كثيرات الحدود ودوالها','العلاقات والدوال العكسية والجذرية']},
 {id:'m22',s:'math',g:'g2',ts:['t2'],o:4,n:'رياضيات 2-2',ch:['العلاقات والدوال النسبية','المتتابعات والمتسلسلات','الاحتمالات','حساب المثلثات']},
-{id:'p2',s:'phys',g:'g2',ts:['t1','t2'],n:'فيزياء 2',ch:['الجاذبية','الحركة الدورانية','الزخم وحفظه','الشغل والطاقة والآلات البسيطة','الطاقة وحفظها','الطاقة الحرارية']},
-{id:'c2',s:'chem',g:'g2',ts:['t1','t2'],n:'كيمياء 2',ch:['الإلكترونات في الذرات','الجدول الدوري والتدرج في خواص العناصر','المركبات الأيونية والفلزات','الروابط التساهمية','الحسابات الكيميائية','حالات المادة','الغازات','الهيدروكربونات ومشتقاتها','الطاقة والتغيرات الكيميائية','سرعة التفاعل والاتزان']},
-{id:'b2',s:'bio',g:'g2',ts:['t1','t2'],n:'أحياء 2',ch:['شوكيات الجلد واللافقاريات الحبلية','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','مقدمة في النباتات','تركيب النبات ووظائف أجزائه','التكاثر في النباتات الزهرية','أجهزة جسم الإنسان']},
+{id:'p2',s:'phys',g:'g2',ts:['t1'],n:'فيزياء 2',ch:['الجاذبية','الحركة الدورانية','الزخم وحفظه','الشغل والطاقة والآلات البسيطة','الطاقة وحفظها','الطاقة الحرارية']},
+{id:'c2',s:'chem',g:'g2',ts:['t1','t2'],h:7,n:'كيمياء 2',ch:['الإلكترونات في الذرات','الجدول الدوري والتدرج في خواص العناصر','المركبات الأيونية والفلزات','الروابط التساهمية','الحسابات الكيميائية','حالات المادة','الغازات','الهيدروكربونات ومشتقاتها','الطاقة والتغيرات الكيميائية','سرعة التفاعل والاتزان']},
+{id:'b2',s:'bio',g:'g2',ts:['t1','t2'],h:7,n:'أحياء 2',ch:['شوكيات الجلد واللافقاريات الحبلية','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','مقدمة في النباتات','تركيب النبات ووظائف أجزائه','التكاثر في النباتات الزهرية','أجهزة جسم الإنسان']},
 {id:'m31',s:'math',g:'g3',ts:['t1'],n:'رياضيات 3-1',ch:['تحليل الدوال','العلاقات والدوال الأسية واللوغاريتمية','المتطابقات والمعادلات المثلثية','القطوع المخروطية']},
 {id:'m32',s:'math',g:'g3',ts:['t2'],o:4,n:'رياضيات 3-2',ch:['المتجهات','الإحداثيات القطبية والأعداد المركبة','الاحتمال والإحصاء','النهايات والاشتقاق']},
 {id:'p3',s:'phys',g:'g3',ts:['t1','t2'],n:'فيزياء 3',h:9,ch:['حالات المادة','الاهتزازات والموجات','الصوت','أساسيات الضوء','الانعكاس والمرايا','الانكسار والعدسات','التداخل والحيود','الكهرباء الساكنة','المجالات الكهربائية','الكهرباء التيارية','دوائر التوالي والتوازي الكهربائية','المجالات المغناطيسية','الحث الكهرومغناطيسي','الكهرومغناطيسية','نظرية الكم','الذرة','إلكترونيات الحالة الصلبة','الفيزياء النووية']},
@@ -51,7 +63,6 @@ book('g3|t1|math',{drive:'1GHyFWZh_b3tfJsbvQmTs4SWaRknT5XXN'});
 book('g3|t2|math',{drive:'1TNMNWQNlQNn-Eczrimk17IophThekLrg'});
 book('g1|t2|phys',{drive:'1_zocYJkK4uU4mKQQuJtTvMmGb6OC-hRw'});
 book('g2|t1|phys',{drive:'1l2RZhv3TKtAGQq4BSDRAL0JqFt4vFVha'});
-book('g2|t2|phys',{drive:'1l2RZhv3TKtAGQq4BSDRAL0JqFt4vFVha'});
 book('g3|t1|phys',{drive:'1aUSd0COpY_UjmhEzPFIdRmpB0hBt5wUg'});
 book('g3|t2|phys',{drive:'1LODDQoaUNjqLuxFQK7fEY0rpTl-UavJy'});
 book('g1|t1|bio',{drive:'1olGzIM8xQ2boYeThvNsAWC62NPJO6JEL'});
@@ -133,7 +144,7 @@ const nt=t=>`<p class="nt">${t}</p>`;
 const choice=(h,ic,t,d,s)=>`<button class="ch" data-h="${h}"${s?` data-s="${s}"`:''}><div class="lg">${svg(ic)}</div><h3>${t}</h3><p>${d}</p></button>`;
 const sec=(n,t,b)=>`<section class="sc"><div class="sh"><span class="sn">${n}</span><h3>${t}</h3></div>${b}</section>`;
 
-function head(r){const s=r.s;R.dataset.s=s||'';
+function head(r){const s=r.s;R.dataset.s=s||'';document.body.dataset.world=s||'home';$('#fx').innerHTML=decor(s);
 $('#lab').hidden=s!='chem';$('#lg').innerHTML=svg(s||'home');$('#bn').textContent=s?S[s].w:'مدار العلوم';$('#bt').textContent=s?S[s].t:'المنصة العلمية للمرحلة الثانوية';
 document.title=s?S[s].w+' | مدار العلوم':'مدار العلوم — المنصة العلمية للمرحلة الثانوية';
 const cr=[['مدار العلوم','']];if(r.g)cr.push([nm(G,r.g),r.g]);if(r.t)cr.push([nm(T,r.t),r.g+'-'+r.t]);if(r.s)cr.push([S[r.s].n,[r.g,r.t,r.s].join('-')]);
@@ -151,7 +162,7 @@ chapters(r).map(c=>`<details class="cp" open><summary>${c.n}<small>${c.ls.length
 
 function lessonView(r){const m=chapters(r).flatMap(c=>c.ls).find(l=>l.id==r.l);if(!m)return listView(r);
 const D=LES[r.l]||{},imp=m.imp,lv=imp>=70?'عالية':imp>=45?'متوسطة':'منخفضة';
-const ayn=sec(1,'منصة عين',`<p class="nt">تحتاج شرحاً إضافياً؟ شاهد الدرس كاملاً على منصة عين.</p>`+(D.ayn?`<a class="btn p" href="${D.ayn}" target="_blank" rel="noopener">افتح الشرح على منصة عين</a>`:'<span class="btn" aria-disabled="true">رابط الشرح قيد الإضافة</span>'));
+const c=CH[r.s],url=D.ayn||c.u,ayn=sec(1,'قناة '+c.n,`<p class="nt">تحتاج شرحاً إضافياً؟ شاهد الدرس على قناة ${c.n}.</p>`+(url?`<a class="btn p" href="${url}" target="_blank" rel="noopener">افتح قناة ${c.n}</a>`:'<span class="btn" aria-disabled="true">رابط القناة قيد الإضافة</span>'));
 const tah=sec(2,'أسئلة التحصيلي المتوقعة',(typeof imp=='number'?`<div>أهمية الدرس في التحصيلي: <b>${lv} (${imp}%)</b></div><div class="mt"><i style="width:${imp}%"></i></div>`:nt('نسبة الأهمية قيد التحديد.'))+(r.s=='phys'?srcBox():'')+
 (D.tq&&D.tq.length?`<details class="dt"><summary class="btn p">عرض الأسئلة المتوقعة (${D.tq.length})</summary>`+D.tq.map((q,i)=>`<div class="tq qz" data-a="${q.a}"><div class="qh">سؤال ${i+1} من ${D.tq.length}</div><h4>${q.q}</h4>${q.o.map((o,k)=>`<button class="opt" data-pick="${k}">${o}</button>`).join('')}<p class="fb" hidden>${q.e||''}</p></div>`).join('')+'<div class="xpt" aria-live="polite">XP <span>0</span> / '+D.tq.length+'</div><div class="xp"><i></i></div><div class="cup" hidden>'+svg('cup')+'<p></p></div></details><button class="btn" data-print>طباعة أسئلة الدرس</button>':nt('الأسئلة قيد الإضافة.')));
 const X=m.mid&&MX(),exp=X?sec(3,'شرح مبسط وشامل',X.lessonBody(m.mid)):sec(3,'شرح مبسط وشامل',D.ex&&D.ex.length?D.ex.map(([t,b])=>`<div class="st"><span class="sn">•</span><div><b>${t}</b><p>${b}</p></div></div>`).join(''):nt('الشرح قيد الإضافة.'));
@@ -178,6 +189,7 @@ if(r.s)h=r.l?lessonView(r):listView(r);
 else if(r.t)h=`<div class="ttl"><h2>اختر المادة</h2><p>${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="grid">`+subs(r.g,r.t).map(k=>choice([r.g,r.t,k].join('-'),k,S[k].w,bk({g:r.g,t:r.t,s:k}).n,k)).join('')+'</div>';
 else if(r.g)h=`<div class="ttl"><h2>اختر الفصل الدراسي</h2><p>${nm(G,r.g)}</p></div><div class="grid">`+T.map(([i,n])=>choice(r.g+'-'+i,'home',n,subs(r.g,i).map(k=>S[k].n).join('، '))).join('')+'</div>';
 else h='<section class="hero"><h1>مدار العلوم</h1><p>أربع مواد علمية في ثلاث مراحل، ومسار واحد واضح من الكتاب المدرسي إلى إتقان الدرس.</p></section><div class="grid">'+G.map(([i,n],k)=>choice(i,['phys','scope','planet'][k],['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة'][k],n+': الرياضيات والكيمياء والفيزياء والأحياء<br><span dir="ltr" class="badge">WORLD '+(k+1)+'</span> <span class="badge">[ متاح ]</span>')).join('')+'</div>';
+if(r.s)h=`<div class="world">[ ${S[r.s].w} • LVL ${r.g[1]} ]</div>`+(r.l?'':scene(r.s))+h;
 exitPractice();$('#app').innerHTML=h;scrollTo(0,0);if(r.l)quiz(r.l);if(MX())$('#app').querySelectorAll('.mx').forEach(e=>MX().typeset(e))}
 
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
