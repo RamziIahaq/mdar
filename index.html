@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدار العلوم — المنصة العلمية للمرحلة الثانوية</title>
+<meta name="description" content="مدار العلوم — منصة تعليمية وقفية لطلاب المرحلة الثانوية في السعودية">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/madar.css">
+<link rel="stylesheet" href="css/khwarizmi.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/pixel.css">
+<link rel="stylesheet" href="css/cozy.css">
+</head>
+<body data-world="home">
+<div class="fx" id="fx" aria-hidden="true"></div>
+<header><div class="w"><div class="hd">
+<button class="brand" data-h="" aria-label="الصفحة الرئيسية"><span class="lg" id="lg"></span><span><span class="bn" id="bn"></span><span class="bt" id="bt"></span></span></button>
+<span class="ha"><button class="btn p" id="lb">تسجيل الدخول</button><button id="th" aria-label="تبديل المظهر"><svg class="px sun" viewBox="0 0 7 7" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><svg class="px moon" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/></svg></button><a class="lab bio" id="biolab" hidden href="https://animal-kinkdom-terg.vercel.app/" target="_blank" rel="noopener" title="موقع الأحياء" aria-label="موقع الأحياء — مملكة الحيوان"><svg class="px" viewBox="0 0 7 7" aria-hidden="true"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/></svg><span>موقع الأحياء</span></a>
+<a class="lab" id="lab" hidden href="https://chemistry-ramzi-lab.vercel.app/" target="_blank" rel="noopener" title="مختبر الكيمياء" aria-label="مختبر الكيمياء — موقع تفاعلي"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 10a1.6 1.6 0 0 0 1.4 2.3h12.2a1.6 1.6 0 0 0 1.4-2.3L14 9V3M7.5 15h9"/></svg><span>مختبر الكيمياء</span></a></span></div>
+<nav class="cr" id="cr" aria-label="مسار التنقل"></nav></div></header>
+<div class="w"><main id="app"></main></div>
+<section class="pr" id="mx" hidden><div class="w"><div class="pbar"><button class="btn" id="px-back"><svg class="px " viewBox="0 0 7 7" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg> العودة إلى المقرر</button><span>عالم الخوارزمي</span></div><div class="mx"><main class="wrap" id="mx-app"></main></div></div></section>
+<footer class="ft"><div class="thanks"><div class="fk">مشروع وقفي للطلاب</div><p class="fn">بمبادرة <b>رمزي</b> وبشراكة مع الأستاذ <b>هاني القرشي</b>، معلم الكيمياء</p><a class="gh" href="https://github.com/RamziIahaq" target="_blank" rel="noopener"><svg class="px" viewBox="0 0 9 9" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/></svg>GitHub · RamziIahaq</a><p class="fc">© 2026 مدار العلوم · جميع الحقوق محفوظة</p></div></footer>
+<div class="mx" id="mx-modal"></div>
+<dialog id="sh" aria-labelledby="st"><div class="dh"><b id="st">مشاركة</b><button class="btn" id="sx" aria-label="إغلاق">✕</button></div><div class="so" id="so"></div></dialog>
+<div id="ts" role="status"></div>
+<script>window.__MEM_ROUTE=true</script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/math/config.js"></script>
+<script src="js/math/engine.js"></script>
+<script src="js/math/graph.js"></script>
+<script src="js/math/curriculum.js"></script>
+<script src="js/math/content.js"></script>
+<script src="js/math/skills.js"></script>
+<script src="js/math/lessons/a1-0.js"></script>
+<script src="js/math/lessons/a1-1.js"></script>
+<script src="js/math/lessons/a1-2.js"></script>
+<script src="js/math/lessons/a1-3.js"></script>
+<script src="js/math/lessons/a1-4.js"></script>
+<script src="js/math/lessons/a1-5.js"></script>
+<script src="js/math/lessons/a1-6.js"></script>
+<script src="js/math/lessons/a1-7.js"></script>
+<script src="js/math/lessons/a1-8.js"></script>
+<script src="js/math/lessons/a1-ch2.js"></script>
+<script src="js/math/lessons/a1-ch3.js"></script>
+<script src="js/math/lessons/a1-ch4.js"></script>
+<script src="js/math/lessons/a1-zfig.js"></script>
+<script src="js/math/lessons/a1-zz-deep1.js"></script>
+<script src="js/math/lessons/a1-zz-deep2.js"></script>
+<script src="js/math/lessons/a1-zz-deep3.js"></script>
+<script src="js/math/lessons/a1-zz-deep4.js"></script>
+<script src="js/math/lessons/a3-deep.js"></script>
+<script src="js/math/lessons/a4-deep.js"></script>
+<script src="js/math/lessons/b1.js"></script>
+<script src="js/math/lessons/b2.js"></script>
+<script src="js/math/lessons/b3.js"></script>
+<script src="js/math/lessons/b9-deep1.js"></script>
+<script src="js/math/lessons/b9-deep2.js"></script>
+<script src="js/math/lessons/b9-deep3.js"></script>
+<script src="js/math/lessons/b9-deep4.js"></script>
+<script src="js/math/lessons/1-1.js"></script>
+<script src="js/math/lessons/1-2.js"></script>
+<script src="js/math/lessons/1-3.js"></script>
+<script src="js/math/lessons/1-4.js"></script>
+<script src="js/math/lessons/1-5.js"></script>
+<script src="js/math/lessons/1-6.js"></script>
+<script src="js/math/lessons/2-1.js"></script>
+<script src="js/math/lessons/2-2.js"></script>
+<script src="js/math/lessons/2-3.js"></script>
+<script src="js/math/lessons/2-4.js"></script>
+<script src="js/math/lessons/2-5.js"></script>
+<script src="js/math/lessons/3-1.js"></script>
+<script src="js/math/lessons/3-2.js"></script>
+<script src="js/math/lessons/3-3.js"></script>
+<script src="js/math/lessons/3-4.js"></script>
+<script src="js/math/lessons/3-5.js"></script>
+<script src="js/math/lessons/3-6.js"></script>
+<script src="js/math/lessons/3-7.js"></script>
+<script src="js/math/lessons/3-8.js"></script>
+<script src="js/math/lessons/4-1.js"></script>
+<script src="js/math/lessons/4-2.js"></script>
+<script src="js/math/lessons/4-3.js"></script>
+<script src="js/math/lessons/4-4.js"></script>
+<script src="js/math/lessons/4-5.js"></script>
+<script src="js/math/lessons/4-6.js"></script>
+<script src="js/math/lessons/4-7.js"></script>
+<script src="js/math/db.js"></script>
+<script src="js/math/progress.js"></script>
+<script src="js/math/app.js"></script>
+<script src="js/physics-p1-001-070.js"></script>
+<script src="js/physics-071-140.js"></script>
+<script src="js/physics-141-210.js"></script>
+<script src="js/physics-211-280.js"></script>
+<script src="js/physics-281-350.js"></script>
+<script src="js/physics-351-420.js"></script>
+<script src="js/physics-421-490.js"></script>
+<script src="js/physics-491-560.js"></script>
+<script src="js/physics-561-630.js"></script>
+<script src="js/physics-631-700.js"></script>
+<script src="js/physics-701-758.js"></script>
+<script src="js/videos.js"></script>
+<script src="js/madar.js"></script>
+</body>
+</html>
