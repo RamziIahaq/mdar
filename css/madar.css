@@ -89,3 +89,6 @@ dialog{border:1px solid var(--ln);border-radius:20px;background:var(--sf);color:
 .pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 8px}.pbar span{font:700 24px Amiri,serif}
 .pr .wrap{max-width:780px;margin:0 auto;padding:6px 0 44px}
 .kx{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+
+#prn{display:none}
+@media print{body>*:not(#prn){display:none!important}body{background:#fff!important}#prn{display:block;color:#000}#prn section{break-inside:avoid}}

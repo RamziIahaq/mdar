@@ -1,0 +1,40 @@
+/* ثيم البكسل: يُحمَّل بعد بقية الملفات ويلبسها دون تغيير الوظائف */
+:root,:root[data-theme=dark]{--bg:#0f172a;--sf:#1e2235;--sf2:#2a3048;--tx:#f1f5f9;--mu:#aab4cc;--ln:#38bdf8;--sh:#020617;--go:#4ade80;--xp:#facc15}
+:root[data-theme=light]{--bg:#f5f2eb;--sf:#fff;--sf2:#ece7da;--tx:#1a1a1a;--mu:#4d4a44;--ln:#1a1a1a;--sh:#1a1a1a;--go:#22a455;--xp:#e5a100}
+[data-s=math]{--a:#60a5fa}[data-s=chem]{--a:#2dd4bf}[data-s=phys]{--a:#c4a1ff}[data-s=bio]{--a:#86efac}
+*,*::before,*::after{border-radius:0!important}
+html,body{overflow-x:clip}
+body,.mx,.cp summary small,.in{font-family:Cairo,Tahoma,sans-serif!important}
+h1,h2,h3,.bn,.fn,.dh,.pbar span,.res b,.ph h4,.cp summary,.qh,.sn,.badge,.ls em,.mx .lnum,.mx .stat b{font-family:Silkscreen,Cairo,sans-serif!important;letter-spacing:0!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/24px 24px}
+.fx{display:none}
+header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:4px solid var(--ln)}
+.btn,.ch,.sc,.cp,.bk,.opt,#th,.lab,.gh,dialog,.in,.lg,#ts,.mx .card,.mx .btn,.mx .opt,.mx details.chap,.mx .ex,.mx .rv,.mx .stat,.mx .modal .box,.mx .xbtn,.mx .tabs button,.mx .navgrid button{border:3px solid var(--ln)!important;box-shadow:4px 4px 0 var(--sh)!important}
+.btn,.opt,.ch,#th,.ls,.mx .btn,.mx .opt{cursor:pointer;transition:none}
+.btn:active,.opt:not(:disabled):active,.ch:active,#th:active,.lab:active,.gh:active,.mx .btn:active,.mx .opt:active,.cp summary:active{transform:translate(4px,4px)!important;box-shadow:none!important}
+.ls:active{transform:translate(4px,4px)}
+.ch:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)!important}.ch::after{display:none}
+.lg{background:var(--a);color:#0f172a}.lg svg,.ph svg,.px{fill:currentColor!important;stroke:none!important;shape-rendering:crispEdges}
+.px{width:22px;height:22px;vertical-align:middle}
+.btn.p{background:var(--go);color:#06210f}
+.bk{border-inline-start:12px solid var(--a)!important}
+.badge{display:inline-block;margin-top:14px;padding:0 10px;border:3px solid var(--go);color:var(--tx);font-size:13px}
+.sc,.cp{margin-bottom:20px}.cp summary{font-size:18px}.ls{border-top:3px solid var(--sf2)}
+.sn{background:var(--xp);color:#1a1a1a}
+.opt{margin:12px 0;font-size:16.5px}.opt:disabled{cursor:default;opacity:1;color:var(--tx)}
+.opt.ok{border-color:var(--go)!important;background:color-mix(in srgb,var(--go) 28%,var(--sf))}.opt.ok::after{content:" ✔"}
+.opt.no{border-color:#ef4444!important;background:color-mix(in srgb,#ef4444 28%,var(--sf))}.opt.no::after{content:" ✖"}
+.tq{border-top:3px solid var(--sf2);padding:16px 4px 8px}
+.mt,.mx .bar,.xp{height:18px;background:var(--sf2);border:3px solid var(--ln);overflow:hidden;padding:1px}
+.mt i,.mx .bar>i,.xp i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--xp) 0 10px,transparent 10px 13px)}
+[dir=rtl] .mt i,[dir=rtl] .xp i{background-position:right}
+.xp i{width:0}.xpt{margin-top:14px;font-weight:700}.cup{text-align:center;color:var(--xp)}.cup .px{width:72px;height:72px}
+.mx .segs i{height:12px}.mx .segs i.done{background:var(--go)}.mx .segs i.cur{background:var(--xp)}
+.sh h3{font-size:19px}
+#th .sun{display:none}:root:not([data-theme=light]) #th .sun{display:inline}:root:not([data-theme=light]) #th .moon{display:none}
+.ft{background:none}.ft::before{height:4px;background:var(--ln)}
+:focus-visible{outline:3px solid var(--xp)!important;outline-offset:3px}
+:root .mx{--bg:var(--sf);--card:var(--sf);--ink:var(--tx);--muted:var(--mu);--line:var(--ln);--green:#2563eb;--green-l:color-mix(in srgb,var(--go) 22%,var(--sf));--amber-l:color-mix(in srgb,var(--xp) 22%,var(--sf));--red-l:color-mix(in srgb,#ef4444 22%,var(--sf));color:var(--tx)}
+.mx .opt,.mx .btn.ghost,.mx .xbtn,.mx .timer,.mx .tabs button,.mx .navgrid button,.mx .rv,.mx .ex,.mx .sol,.mx ol.steps,.mx .modal .box,.mx .lrow.exam,.mx .sumcard,.mx .tipcard,.mx .diag,.mx .field input,.mx .stepper span,.mx .ring>div{background:var(--sf);color:var(--tx)}
+.mx .feedback.good,.mx .feedback.bad,.mx .fixcard .cause,.mx .note{color:var(--tx)}
+@media(max-width:560px){.w{padding:0 14px}.sc{padding:16px}.hd .btn{padding:7px 8px}.bn{font-size:17px}.hd{gap:6px}.ha{gap:6px}}
