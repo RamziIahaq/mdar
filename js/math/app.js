@@ -72,7 +72,7 @@
     }
     if (kind !== 'final') return null;   // رابط غير معروف
     // الاختبار النهائي: نوزّع الأسئلة على الفصول الجاهزة ثم على دروس كل فصل
-    const chs = P.readyChapters(ref === 'a' ? 1 : ref === 'b' ? 3 : 2); if (!chs.length) return null;
+    const chs = P.readyChapters(ref === 'a' ? 1 : ref === 'a2' ? 4 : ref === 'b2' ? 5 : ref === 'b' ? 3 : 2); if (!chs.length) return null;
     const allIds = []; let plan = [];
     E.spread(chs.map(c => c.id), C.FINAL_EXAM_QUESTIONS).forEach(share => {
       const ch = chs.find(c => c.id === share.lessonId), ids = P.readyLessons(ch).map(l => l.id);
@@ -136,7 +136,7 @@
   /* ================= 4) المقرر ================= */
   function viewCourse(g, ret) {
     g = S.grade = +g || S.grade || 2;
-    const gname = ['أولى', 'ثاني', 'ثالث'][g - 1], fref = ['a', 'final', 'b'][g - 1];
+    const gname = ['أولى', 'ثاني', 'ثالث', 'أولى', 'ثاني'][g - 1], fref = ['a', 'final', 'b', 'a2', 'b2'][g - 1];
     const lockHtml = (txt) => `<span class="sub">🔒 ${txt}</span>`;
     const chaps = P.chapters().filter(c => P.grade(c) === g).map(ch => {
       const rd = P.readyLessons(ch), done = rd.filter(l => P.lessonDone(S.att, l.id)).length;

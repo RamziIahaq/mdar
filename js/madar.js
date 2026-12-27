@@ -7,12 +7,13 @@ phys:'<circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="10" ry="4"/>
 bio:'<path d="M5 20C4.5 11 10 4.5 20 4c.5 9.5-5 15.5-15 16zM5 20l9-9"/>',
 book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>'};
 /* أيقونات بكسل 7×7 */
-const PIX={home:'0001000,0011100,0111110,1111111,0110110,0110110,0110110',book:'1110111,1001001,1011101,1001001,1011101,1001001,1111111',
-math:'0010000,0111000,0010000,0000000,0001010,0000100,0001010',chem:'0011100,0001000,0001000,0010100,0111110,1111111,1111111',
-phys:'0111110,1100011,1010101,1001001,1010101,1100011,0111110',bio:'0000111,0011111,0111011,0110111,1101110,1111100,1000000',
-scope:'0011000,0001100,0000110,0101100,0100000,0110010,1111111',planet:'0000011,0011101,0111110,1111111,0111110,1011100,1100000',
-cup:'1111111,1011101,1011101,0111110,0011100,0001000,0111110'};
-const svg=k=>`<svg class="px" viewBox="0 0 7 7" aria-hidden="true">${(PIX[k]||PIX.book).split(',').map((r,y)=>[...r].map((c,x)=>c=='1'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
+const PIX={home:IC.home,book:IC.book,math:'<path d="M18 5H6l7 7-7 7h12"/>',
+chem:'<path d="M9 3h6M10 3v6l-5 9.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/>',
+phys:'<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+bio:'<path d="M7 3c0 7 10 11 10 18M17 3c0 7-10 11-10 18M8.5 6h7M8.5 18h7M10 9.5h4M10 14.5h4"/>',
+cup:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>'};
+PIX.scope=PIX.chem;PIX.planet=PIX.bio;
+const svg=k=>`<svg class="px" viewBox="0 0 24 24" aria-hidden="true">${PIX[k]||PIX.book}</svg>`;
 /* رسومات العوالم: كل صف من البكسلات نص، و# بكسل ملوّن */
 const ART={
 phys:{rocket:'...#...|..###..|..#.#..|..###..|.#####.|##.#.##|..#.#..',planet:'.....##|..###.#|.#####.|#######|.#####.|#.###..|##.....',magnet:'##...##|##...##|.......|##...##|##...##|###.###|.#####.',atom:'.#####.|##...##|#.#.#.#|#..#..#|#.#.#.#|##...##|.#####.',star:'...#...|...#...|..###..|#######|..###..|...#...|...#...'},
@@ -22,7 +23,7 @@ bio:{dna:'#.....#|.#...#.|..###..|...#...|..###..|.#...#.|#.....#',leaf:'....###
 const art=a=>`<svg class="px" viewBox="0 0 7 7" aria-hidden="true">${a.split('|').map((r,y)=>[...r].map((c,x)=>c=='#'?`<rect x="${x}" y="${y}" width="1" height="1"/>`:'').join('')).join('')}</svg>`;
 const SAY={math:'دخلت عالم الأرقام والأشكال',phys:'انطلقت إلى فضاء الحركة والطاقة',chem:'أنت الآن داخل المختبر',bio:'استكشف أسرار الحياة'};
 /* لوحة علوية + رسومات خلفية على الأطراف */
-const scene=s=>`<div class="scene"><div class="row">${Object.values(ART[s]).map(art).join('')}</div><p>${SAY[s]}</p><div class="floor"></div></div>`;
+const scene=s=>`<div class="scene"><div class="row">${svg(s)}</div><p>${SAY[s]}</p><div class="floor"></div></div>`;
 const decor=s=>s?Array.from({length:10},(_,i)=>`<span style="top:${8+Math.floor(i/2)*19}%;${i%2?'left':'right'}:${1+(i*3)%7}%;animation-delay:-${i*.7}s">${art(Object.values(ART[s])[i%5])}</span>`).join(''):'';
 const done=()=>{try{return JSON.parse(localStorage.getItem('mdr-done'))||{}}catch(e){return{}}};
 const S={math:{n:'الرياضيات',w:'عالم الخوارزمي',t:'دقّة الأرقام وجمال البرهان'},chem:{n:'الكيمياء',w:'مختبر جابر',t:'عالم جابر بن حيان: عناصر وتفاعلات'},phys:{n:'الفيزياء',w:'عالم ابن الهيثم',t:'الضوء والحركة والطاقة'},bio:{n:'الأحياء',w:'عالم ابن سينا',t:'نظام الحياة بتفاصيله'}};
@@ -32,20 +33,19 @@ const G=[['g1','أولى ثانوي'],['g2','ثاني ثانوي'],['g3','ثال
 const BK=[
 {id:'m11',s:'math',g:'g1',ts:['t1'],n:'رياضيات 1-1',ch:['التبرير والبرهان','التوازي والتعامد','المثلثات المتطابقة','العلاقات في المثلث']},
 {id:'m12',s:'math',g:'g1',ts:['t2'],o:4,n:'رياضيات 1-2',ch:['الأشكال الرباعية','التشابه','التحويلات الهندسية والتماثل','الدائرة']},
-{id:'c1',s:'chem',g:'g1',ts:['t1'],n:'كيمياء 1',ch:['مقدمة في علم الكيمياء','المادة: الخواص والتغيرات','تركيب الذرة','التفاعلات الكيميائية','المول']},
-{id:'b1',s:'bio',g:'g1',ts:['t1'],n:'أحياء 1',ch:['دراسة الحياة','تنظيم تنوع الحياة','البكتيريا والفيروسات','الطلائعيات','الفطريات','مدخل إلى الحيوانات','الديدان والرخويات','المفصليات']},
-{id:'e1',s:'bio',g:'g1',ts:['t2'],n:'علم البيئة',ch:['مبادئ علم البيئة','المجتمعات والمناطق الحيوية والأنظمة البيئية','علم بيئة الجماعات الحيوية والتنوع الحيوي']},
+{id:'c1',s:'chem',g:'g1',ts:['t1'],n:'كيمياء 1',ch:["مقدمة في علم الكيمياء", "المادة: الخواص والتغيرات", "تركيب الذرة", "التفاعلات الكيميائية", "المول"]},
+{id:'b1',s:'bio',g:'g1',ts:['t1'],n:'أحياء 1',ch:["دراسة الحياة", "تنظيم تنوع الحياة", "البكتيريا والفيروسات", "الطلائعيات", "الفطريات", "مدخل إلى الحيوانات", "الديدان والرخويات", "المفصليات", "شوكيات الجلد واللافقاريات الحبليات"]},
+{id:'e1',s:'bio',g:'g1',ts:['t2'],n:'علم البيئة',ch:["مبادئ علم البيئة", "المجتمعات والمناطق الحيوية والأنظمة البيئية", "علم بيئة الجماعات الحيوية", "التنوع الحيوي والمحافظة عليه"]},
 {id:'p1',s:'phys',g:'g1',ts:['t2'],n:'فيزياء 1',ch:['مدخل إلى علم الفيزياء','تمثيل الحركة','الحركة المتسارعة','القوى في بُعد واحد','القوى في بُعدين','الحركة في بُعدين']},
 {id:'m21',s:'math',g:'g2',ts:['t1'],n:'رياضيات 2-1',ch:['الدوال والمتباينات','المصفوفات','كثيرات الحدود ودوالها','العلاقات والدوال العكسية والجذرية']},
 {id:'m22',s:'math',g:'g2',ts:['t2'],o:4,n:'رياضيات 2-2',ch:['العلاقات والدوال النسبية','المتتابعات والمتسلسلات','الاحتمالات','حساب المثلثات']},
 {id:'p2',s:'phys',g:'g2',ts:['t1'],n:'فيزياء 2',ch:['الجاذبية','الحركة الدورانية','الزخم وحفظه','الشغل والطاقة والآلات البسيطة','الطاقة وحفظها','الطاقة الحرارية']},
-{id:'c2',s:'chem',g:'g2',ts:['t1','t2'],h:7,n:'كيمياء 2',ch:['الإلكترونات في الذرات','الجدول الدوري والتدرج في خواص العناصر','المركبات الأيونية والفلزات','الروابط التساهمية','الحسابات الكيميائية','حالات المادة','الغازات','الهيدروكربونات ومشتقاتها','الطاقة والتغيرات الكيميائية','سرعة التفاعل والاتزان']},
-{id:'b2',s:'bio',g:'g2',ts:['t1','t2'],h:7,n:'أحياء 2',ch:['شوكيات الجلد واللافقاريات الحبلية','الأسماك والبرمائيات','الزواحف والطيور','الثدييات','مقدمة في النباتات','تركيب النبات ووظائف أجزائه','التكاثر في النباتات الزهرية','أجهزة جسم الإنسان']},
+{id:'c2',s:'chem',g:'g2',ts:['t1','t2'],h:4,n:'كيمياء 2',ch:["الصيغ والحسابات الكيميائية", "الإلكترونات في الذرات", "الجدول الدوري والتدرج في خواص العناصر", "المركبات الأيونية والفلزات", "الروابط التساهمية", "حالات المادة", "الطاقة والتغيرات الكيميائية", "الهيدروكربونات ومشتقاتها", "سرعة التفاعل والاتزان"]},
+{id:'b2',s:'bio',g:'g2',ts:['t1','t2'],h:4,n:'أحياء 2',ch:["الأسماك والبرمائيات", "الزواحف والطيور", "الثدييات", "الجهاز الهيكلي والجهاز العضلي", "الجهاز العصبي", "أجهزة الدوران والتنفس والإخراج", "جهازا الهضم والغدد الصم", "جهازا التكاثر والنمو في الإنسان", "جهاز المناعة"]},
 {id:'m31',s:'math',g:'g3',ts:['t1'],n:'رياضيات 3-1',ch:['تحليل الدوال','العلاقات والدوال الأسية واللوغاريتمية','المتطابقات والمعادلات المثلثية','القطوع المخروطية']},
 {id:'m32',s:'math',g:'g3',ts:['t2'],o:4,n:'رياضيات 3-2',ch:['المتجهات','الإحداثيات القطبية والأعداد المركبة','الاحتمال والإحصاء','النهايات والاشتقاق']},
 {id:'p3',s:'phys',g:'g3',ts:['t1','t2'],n:'فيزياء 3',h:9,ch:['حالات المادة','الاهتزازات والموجات','الصوت','أساسيات الضوء','الانعكاس والمرايا','الانكسار والعدسات','التداخل والحيود','الكهرباء الساكنة','المجالات الكهربائية','الكهرباء التيارية','دوائر التوالي والتوازي الكهربائية','المجالات المغناطيسية','الحث الكهرومغناطيسي','الكهرومغناطيسية','نظرية الكم','الذرة','إلكترونيات الحالة الصلبة','الفيزياء النووية']},
-{id:'c3',s:'chem',g:'g3',ts:['t1'],n:'كيمياء 3',ch:['المخاليط والمحاليل','الأحماض والقواعد','تفاعلات الأكسدة والاختزال','الكيمياء الكهربائية','المركبات العضوية الحيوية']},
-{id:'b3',s:'bio',g:'g3',ts:['t1'],n:'أحياء 3',ch:['التركيب الخلوي ووظائفه','الطاقة الخلوية','التكاثر الخلوي','الوراثة الجزيئية','التقنية الحيوية']}
+{id:'c3',s:'chem',g:'g3',ts:['t1'],n:'كيمياء 3',ch:["المخاليط والمحاليل", "الأحماض والقواعد", "تفاعلات الأكسدة والاختزال", "الكيمياء الكهربائية", "المركبات العضوية الحيوية"]}
 ];
 const bl=o=>!o?{}:o.drive?{pv:`https://drive.google.com/file/d/${o.drive}/preview`,vw:`https://drive.google.com/file/d/${o.drive}/view`,dl:`https://drive.google.com/uc?export=download&id=${o.drive}`}:o.pdf?{pv:o.pdf,vw:o.pdf,dl:o.pdf}:{};
 const bk=r=>BK.find(b=>b.g==r.g&&b.s==r.s&&b.ts.includes(r.t));
@@ -75,7 +75,7 @@ book('g2|t2|chem',{drive:'1Vv2RGlUXshb6z9yPg2GmNyof-QntF3sN'});
 book('g3|t1|chem',{drive:'1VznJASeslF-6-FvYT3BRSSiWI3I8UrO9'});
 // أحياء 3 (g3|t1|bio): بانتظار الملف
 /* أوراق الترم: sheets('الصف|الترم|المادة',[{t:'العنوان',drive:'معرّف الملف'}]) */
-sheets('g1|t1|chem',[{t:'أوراق عمل الكيمياء — الفصل الأول',drive:'1Qy-6sEVhXqEplEz-iJmULRAs945AZ-H_'}]);
+sheets('g1|t1|chem',[{t:'أوراق عمل الكيمياء — الجزء الأول',drive:'1iYz2CLid0rcl4FidkTw3AsQnukRfbItw'},{t:'أوراق عمل الكيمياء — الجزء الثاني',drive:'1Qy-6sEVhXqEplEz-iJmULRAs945AZ-H_'}]);
 // قالب إضافة كتاب: book('الصف|الترم|المادة',{drive:'معرّف الملف في درايف'}); مثال: g2|t1|chem
 LN['m11c1']=[['1-1 التبرير الاستقرائي والتخمين'],['1-2 المنطق'],['1-3 العبارات الشرطية'],['1-4 التبرير الاستنتاجي'],['1-5 المسلمات والبراهين الحرة'],['1-6 البرهان الجبري'],['1-7 إثبات علاقات بين القطع المستقيمة'],['1-8 إثبات علاقات بين الزوايا']];
 LN['m11c2']=[['2-1 المستقيمان والقاطع'],['2-2 الزوايا والمستقيمات المتوازية'],['2-3 إثبات توازي مستقيمين'],['2-4 ميل المستقيم'],['2-5 صيغ معادلة المستقيم'],['2-6 الأعمدة والمسافة']];
@@ -148,11 +148,50 @@ const SRC=[{t:'كتاب ناصر عبدالكريم للتحصيلي',u:''}];
 const srcBox=()=>'<p class="nt"><b>مصادر التحصيلي</b></p>'+SRC.map(x=>`<div class="ws"><span>${x.t}</span><div>${x.u?`<a class="btn" href="${x.u}" target="_blank" rel="noopener">فتح</a>`:''}</div></div>`).join('');
 /* ===== نهاية قاعدة المحتوى ===== */
 
+LN['b1c1']=[["مدخل إلى علم الأحياء"], ["طبيعة العلم وطرائقه"]];
+LN['b1c2']=[["تاريخ التصنيف"], ["التصنيف الحديث"]];
+LN['b1c3']=[["البكتيريا"], ["الفيروسات والبريونات"]];
+LN['b1c4']=[["مدخل إلى الطلائعيات"], ["تنوع الطلائعيات"]];
+LN['b1c5']=[["مدخل إلى الفطريات"], ["تنوع الفطريات وبيئتها"]];
+LN['b1c6']=[["خصائص الحيوانات"], ["مستويات بناء جسم الحيوان"], ["الإسفنجيات واللاسعات"]];
+LN['b1c7']=[["الديدان المفلطحة"], ["الديدان الأسطوانية والدوارات"], ["الرخويات"], ["الديدان الحلقية"]];
+LN['b1c8']=[["خصائص المفصليات"], ["تنوع المفصليات"], ["الحشرات وأشباهها"]];
+LN['b1c9']=[["خصائص شوكيات الجلد"], ["تنوع شوكيات الجلد"], ["اللافقاريات الحبلية"]];
+LN['e1c1']=[["المخلوقات الحية وعلاقاتها المتبادلة"], ["انتقال الطاقة في النظام البيئي"], ["تدوير المواد"]];
+LN['e1c2']=[["علم بيئة المجتمعات الحيوية"], ["المناطق الحيوية البرية"], ["الأنظمة البيئية المائية"]];
+LN['e1c3']=[["ديناميكية الجماعة الحيوية"], ["الجماعة البشرية (السكانية)"]];
+LN['e1c4']=[["التنوع الحيوي"], ["أخطار تواجه التنوع الحيوي"], ["المحافظة على التنوع الحيوي"]];
+LN['b2c1']=[["الأسماك"], ["البرمائيات"]];
+LN['b2c2']=[["الزواحف"], ["الطيور"]];
+LN['b2c3']=[["خصائص الثدييات"], ["تنوع الثدييات"]];
+LN['b2c4']=[["الجهاز الهيكلي"], ["الجهاز العضلي"]];
+LN['b2c5']=[["تركيب الجهاز العصبي"], ["تنظيم الجهاز العصبي"], ["تأثير العقاقير"]];
+LN['b2c6']=[["جهاز الدوران"], ["الجهاز التنفسي"], ["الجهاز الإخراجي"]];
+LN['b2c7']=[["الجهاز الهضمي"], ["التغذية"], ["جهاز الغدد الصم"]];
+LN['b2c8']=[["جهازا التكاثر في الإنسان"], ["مراحل نمو الجنين قبل الولادة"]];
+LN['b2c9']=[["جهاز المناعة"]];
+LN['c1c1']=[["قصة مادتين"], ["الكيمياء والمادة"], ["الطرائق العلمية"], ["البحث العلمي"]];
+LN['c1c2']=[["خواص المادة"], ["تغيرات المادة"], ["المخاليط"], ["العناصر والمركبات"]];
+LN['c1c3']=[["الأفكار القديمة للمادة"], ["تعريف الذرة"], ["كيف تختلف الذرات"], ["الأنوية غير المستقرة والتحلل الإشعاعي"]];
+LN['c1c4']=[["التفاعلات والمعادلات"], ["تصنيف التفاعلات الكيميائية"], ["التفاعلات في المحاليل المائية"]];
+LN['c1c5']=[["قياس المادة – المول"], ["الكتلة والمول"], ["مولات المركبات وحساب الكتلة المولية"]];
+LN['c2c1']=[["الصيغة الأولية والصيغة الجزيئية"], ["صيغ الأملاح المائية"], ["المقصود بالحسابات الكيميائية"], ["حسابات المعادلات الكيميائية"], ["المادة المحددة للتفاعل"], ["نسبة المردود المئوية"]];
+LN['c2c2']=[["الضوء وطاقة الكم"], ["نظرية الكم والذرة"], ["التوزيع الإلكتروني"]];
+LN['c2c3']=[["تطور الجدول الدوري الحديث"], ["تصنيف العناصر"], ["تدرج خواص العناصر"]];
+LN['c2c4']=[["تكون الأيون"], ["الروابط الأيونية والمركبات الأيونية"], ["صيغ المركبات الأيونية وأسماؤها"], ["الروابط الفلزية وخواص الفلزات"]];
+LN['c2c5']=[["الرابطة التساهمية"], ["تسمية الجزيئات"], ["التراكيب الجزيئية"], ["أشكال الجزيئات"], ["الكهروسالبية والقطبية"]];
+LN['c2c6']=[["الغازات"], ["قوى التجاذب"], ["المواد السائلة والمواد الصلبة"], ["تغيرات الحالة الفيزيائية"]];
+LN['c2c7']=[["الطاقة"], ["الحرارة"], ["المعادلات الكيميائية الحرارية"], ["حساب التغير في المحتوى الحراري (قانون هس)"]];
+LN['c3c1']=[["أنواع المخاليط"], ["تركيز المحلول"], ["العوامل المؤثرة في الذوبان"], ["الخواص الجامعة للمحاليل"]];
+LN['c3c2']=[["مقدمة في الأحماض والقواعد"], ["قوة الأحماض والقواعد"], ["أيونات الهيدروجين والرقم الهيدروجيني"], ["التعادل"]];
+LN['c3c3']=[["الأكسدة والاختزال"], ["وزن معادلات الأكسدة والاختزال"]];
+LN['c3c4']=[["الخلايا الجلفانية"], ["البطاريات"], ["التحليل الكهربائي"]];
 const key=r=>[r.g,r.t,r.s].join('|');
 /* ===== عالم الخوارزمي: دمج موقع الرياضيات ===== */
 const MX=()=>window.MathApp,enc=id=>String(id).replace(/-/g,'x'),dec=id=>String(id).replace(/x/g,'-');
-const mxOn=r=>r.s=='math'&&r.t=='t1'&&MX()&&MX().has(+r.g[1]);
-function mxChapters(r){if(!mxOn(r))return null;return MX().chapters(+r.g[1]).map(c=>({n:'الفصل '+c.n+': '+c.title,ls:c.lessons.map(l=>({id:enc(l.id),mid:l.ready?l.id:null,n:l.title}))}))}
+const mg=r=>r.t=='t2'&&r.g!='g3'?+r.g[1]+3:+r.g[1];
+const mxOn=r=>r.s=='math'&&(r.t=='t1'||r.g!='g3')&&MX()&&MX().has(mg(r));
+function mxChapters(r){if(!mxOn(r))return null;return MX().chapters(mg(r)).map(c=>({n:'الفصل '+c.n+': '+c.title,ls:c.lessons.map(l=>({id:enc(l.id),mid:l.ready?l.id:null,n:l.title}))}))}
 const chapters=r=>{if(CUR[key(r)])return CUR[key(r)];const mc=mxChapters(r);if(mc)return mc;const b=bk(r),n=b.ch.length;let a=0,z=n;if(b.ts.length>1){const h=b.h||Math.ceil(n/2);if(r.t==b.ts[0])z=h;else a=h}
 return b.ch.slice(a,z).map((c,i)=>{const ci=(b.o||0)+a+i+1,id=b.id+'c'+ci;return{n:'الفصل '+(b.h?i+1:ci)+': '+c,ls:(LN[id]||[['الدرس الأول'],['الدرس الثاني'],['الدرس الثالث']]).map(([t,imp],j)=>({id:id+'l'+(j+1),n:t,imp}))}})};
 const route=()=>{const [g,t,s,l]=location.hash.slice(1).split('-');if(!nm(G,g))return{};if(!nm(T,t))return{g};if(!subs(g,t).includes(s))return{g,t};return{g,t,s,l:l||''}};
@@ -170,16 +209,26 @@ function bookPanel(r){const b=bl(BOOKS[key(r)]),ttl=`كتاب ${bk(r).n} — ${n
 return `<aside class="bk"><div class="bh"><b>${ttl}</b><span><button class="btn" data-share data-t="${ttl}" data-u="${b.vw||''}" data-d="${b.dl||''}">مشاركة</button>${b.vw?`<a class="btn" href="${b.vw}" target="_blank" rel="noopener">فتح</a>`:''}</span></div>`+
 (b.pv?`<iframe src="${b.pv}" title="${ttl}" loading="lazy"></iframe>`:`<div class="ph">${svg('book')}<h4>الكتاب المدرسي</h4><p>سيظهر ملف الـ PDF هنا فور إضافته.</p></div>`)+'</aside>'}
 
-function wsView(r){const W=WS[key(r)]||[];if(!W.length)return'';return `<section class="sc"><div class="sh"><span class="sn">✎</span><h3>أوراق العمل</h3></div>`+W.map(w=>{const f=bl(w);return `<div class="ws"><a href="${f.vw}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${w.t}</a><div><a class="btn" href="${f.vw}" target="_blank" rel="noopener">فتح</a><button class="btn" data-share data-t="${w.t}" data-u="${f.vw}" data-d="${f.dl}">مشاركة</button></div></div>`}).join('')+'</section>'}
+function wsView(r){const W=WS[key(r)]||[];if(!W.length)return'';return `<section class="sc"><div class="sh"><span class="sn">✎</span><h3>أوراق العمل</h3></div>`+W.map(w=>{const f=bl(w);return `<div class="ws"><a href="${f.vw}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${w.t}</a><div><a class="btn" href="${f.vw}" target="_blank" rel="noopener">فتح</a><button class="btn" data-share data-t="${w.t}" data-u="${f.vw}" data-d="${f.dl}">مشاركة</button><button class="btn" data-view="${w.drive||''}" aria-expanded="false">عرض هنا</button><a class="btn p" href="${f.dl}" target="_blank" rel="noopener">تنزيل للطباعة</a></div></div>`}).join('')+'</section>'}
 function listView(r){return mxOn(r)?mxList(r):listViewStd(r)}
-function mxList(r){return `<div class="ttl"><h2>${S[r.s].w}</h2><p>${bk(r).n} — ${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="sp">${bookPanel(r)}<div>`+wsView(r)+`<div class="mx"><div class="kx"><a class="btn" href="#/fix">معالجة الأخطاء</a></div>${MX().courseHtml(+r.g[1])}</div></div></div>`}
+function mxList(r){return `<div class="ttl"><h2>${S[r.s].w}</h2><p>${bk(r).n} — ${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="sp">${bookPanel(r)}<div>`+wsView(r)+`<div class="mx"><div class="kx"><a class="btn" href="#/fix">معالجة الأخطاء</a></div>${MX().courseHtml(mg(r))}</div></div></div>`}
 function listViewStd(r){return `<div class="ttl"><h2>${S[r.s].w}</h2><p>${bk(r).n} — ${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="sp">${bookPanel(r)}<div>`+wsView(r)+nt('أسماء الدروس تُضاف تباعاً مع ملفات كل درس.')+
-chapters(r).map(c=>`<details class="cp" open><summary>${c.n}<small>${c.ls.length} دروس</small></summary>`+c.ls.map(l=>`<button class="ls" data-h="${[r.g,r.t,r.s,l.id].join('-')}"><span>${l.n}</span>${done()[l.id]?'<em>[ مكتمل ]</em>':LES[l.id]?'<em>[ متاح ]</em>':''}${l.imp?`<em>تحصيلي ${l.imp}%</em>`:'<em>قيد الإضافة</em>'}</button>`).join('')+'</details>').join('')+'</div></div>'}
+chapters(r).map(c=>`<details class="cp" open><summary>${c.n}<small>${c.ls.length} دروس</small></summary>`+c.ls.map(l=>`<button class="ls" data-h="${[r.g,r.t,r.s,l.id].join('-')}"><span>${l.n}</span>${done()[l.id]?'<em>مكتمل</em>':LES[l.id]?'<em>متاح</em>':''}${l.imp?`<em>تحصيلي ${l.imp}%</em>`:'<em>قيد الإضافة</em>'}</button>`).join('')+'</details>').join('')+'</div></div>'}
 
 /* رابط المشاهدة الاحتياطي من رابط التضمين */
 const ytWatch=src=>{const u=new URL(src),id=u.pathname.split('/').pop(),list=u.searchParams.get('list'),s=u.searchParams.get('start');
 return id=='videoseries'?'https://www.youtube.com/playlist?list='+list:'https://www.youtube.com/watch?v='+id+(list?'&list='+list:'')+(s?'&t='+s+'s':'')};
-const player=(src,n)=>src?`<div class="player">${location.protocol=='file:'?'<p class="warn" role="alert">يوتيوب يمنع تشغيل الفيديو عند فتح الملف مباشرة، يرجى تشغيل الموقع عبر Live Server أو استضافة ويب ليعمل المشغّل.</p>':''}<div class="frame"><iframe src="${src}" title="شرح: ${n}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="pbtns"><button class="btn" data-cine aria-pressed="false">وضع السينما</button><a class="btn p" href="${ytWatch(src)}" target="_blank" rel="noopener">مشاهدة الدرس مباشرة على يوتيوب</a></div></div>`:'';
+const player=(src,n)=>{if(!src)return'';const w=ytWatch(src),id=(src.match(/embed\/([\w-]{11})(\?|$)/)||[])[1],web=/^https?:$/.test(location.protocol);
+const view=web?`<div class="frame"><iframe src="${src}" title="شرح: ${n}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
+:`<p class="warn" role="alert">يوتيوب يمنع تشغيل الفيديو عند فتح الملف مباشرة، يرجى تشغيل الموقع عبر Live Server أو استضافة ويب ليعمل المشغّل.</p><a class="frame poster" href="${w}" target="_blank" rel="noopener" aria-label="مشاهدة ${n} على يوتيوب">${id&&id!='videoseries'?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">`:''}<b></b></a>`;
+return `<div class="player">${view}<div class="pbtns">${web?'<button class="btn" data-cine aria-pressed="false">وضع السينما</button>':''}<a class="btn p" href="${w}" target="_blank" rel="noopener">مشاهدة الدرس مباشرة على يوتيوب</a></div></div>`};
+/* درس بأجزاء: أزرار تبدّل الفيديو داخل نفس المشغّل */
+const PN=['الأول','الثاني','الثالث','الرابع'];
+const lessonVideo=(list,n)=>{const all=list.map(ytEmbed),s=all.filter(Boolean);if(all.length<2)return player(s[0],n);if(!s.length)return'';
+return `<div class="vbox"><div class="parts">${s.map((x,i,a,k=all.indexOf(x))=>`<button class="btn${i?'':' p'}" data-src="${x}" data-name="${n}" aria-pressed="${!i}">الجزء ${PN[k]}</button>`).join('')}</div>${player(s[0],n)}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;const v=b.closest('.vbox'),old=v.querySelector('.player'),on=old.classList.contains('cine');
+old.outerHTML=player(b.dataset.src,b.dataset.name);if(on)document.body.classList.remove('noscroll');
+v.querySelectorAll('[data-src]').forEach(x=>{x.classList.toggle('p',x==b);x.setAttribute('aria-pressed',x==b)})});
 /* ليفل إتقان الدرس: أفضل نتيجة محفوظة في هذا الجهاز */
 const LV=()=>{try{return JSON.parse(localStorage.getItem('mdr-lv'))||{}}catch(e){return{}}};
 function lessonPct(){const r=route();if(!r.l)return 0;const k=r.g+'|'+r.l,all=LV(),m=chapters(r).flatMap(x=>x.ls).find(x=>x.id==r.l);
@@ -197,14 +246,15 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')document.querySelecto
 /* نسبة إنجاز المرحلة: متوسط إتقان دروسها كلها */
 function gradePct(g){const all=LV();let n=0,s=0;for(const [t] of T)for(const sub of subs(g,t))for(const c of chapters({g,t,s:sub}))for(const l of c.ls){n++;s+=all[g+'|'+l.id]||0}return n?Math.round(s/n):0}
 const gbar=g=>{const p=gradePct(g);return `<span class="gbar"><i style="width:${p}%"></i></span><span class="gtx">الإنجاز ${p}%</span>`};
+const homeScene=()=>`<div class="sky" aria-hidden="true"><span class="fly">${art(ART.phys.rocket)}</span>${[['math','pi'],['chem','flask'],['phys','atom'],['bio','dna']].map(([s,k],i)=>`<span class="orb ${s}" style="animation-delay:-${i*.8}s">${svg(s)}</span>`).join('')}<span class="tw">${art(ART.phys.star).repeat(3)}</span></div>`;
 function lessonView(r){const m=chapters(r).flatMap(c=>c.ls).find(l=>l.id==r.l);if(!m)return listView(r);
 const D=LES[r.l]||{},imp=m.imp,lv=imp>=70?'عالية':imp>=45?'متوسطة':'منخفضة';
-const c=CH[r.s],url=D.ayn||c.u,at=chapters(r).flatMap(x=>x.ls).findIndex(x=>x.id==r.l),raw=D.video||((window.VIDEOS||{})[key(r)]||'').split(/\s+/)[at],ayn=sec(1,'قناة '+c.n,player(ytEmbed(raw||url),m.n)+`<p class="nt">تحتاج شرحاً إضافياً؟ شاهد الدرس على قناة ${c.n}.</p>`+(url?`<a class="btn p" href="${url}" target="_blank" rel="noopener">افتح قناة ${c.n}</a>`:ytEmbed(raw||url)?'':'<span class="btn" aria-disabled="true">رابط القناة قيد الإضافة</span>'));
+const c=r.s=='bio'&&/^b2c(5l[23]|[6-9]l)/.test(r.l)?{n:'أحمد سكول',u:''}:CH[r.s],url=D.ayn||c.u,at=chapters(r).flatMap(x=>x.ls).findIndex(x=>x.id==r.l),raw=D.video||((window.VIDEOS||{})[key(r)]||'').split(/\s+/)[at],ayn=sec(1,'قناة '+c.n,lessonVideo(D.video?[D.video]:(window.PARTS||{})[r.l]||[raw||url],m.n)+`<p class="nt">تحتاج شرحاً إضافياً؟ شاهد الدرس على قناة ${c.n}.</p>`+(url?`<a class="btn p" href="${url}" target="_blank" rel="noopener">افتح قناة ${c.n}</a>`:(window.PARTS||{})[r.l]||ytEmbed(raw||url)?'':`<a class="btn p" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.n+' '+c.n)}" target="_blank" rel="noopener">ابحث عن شرح الدرس في يوتيوب</a>`));
 const tah=sec(2,'أسئلة التحصيلي المتوقعة',(typeof imp=='number'?`<div>أهمية الدرس في التحصيلي: <b>${lv} (${imp}%)</b></div><div class="mt"><i style="width:${imp}%"></i></div>`:nt('نسبة الأهمية قيد التحديد.'))+(r.s=='phys'?srcBox():'')+
-(D.tq&&D.tq.length?`<details class="dt"><summary class="btn p">عرض الأسئلة المتوقعة (${D.tq.length})</summary>`+D.tq.map((q,i)=>`<div class="tq qz" data-a="${q.a}"><div class="qh">سؤال ${i+1} من ${D.tq.length}</div><h4>${q.q}</h4>${q.o.map((o,k)=>`<button class="opt" data-pick="${k}">${o}</button>`).join('')}<p class="fb" hidden>${q.e||''}</p></div>`).join('')+'<div class="xpt" aria-live="polite">XP <span>0</span> / '+D.tq.length+'</div><div class="xp"><i></i></div><div class="cup" hidden>'+svg('cup')+'<p></p></div></details><button class="btn" data-print>طباعة أسئلة الدرس</button>':nt('الأسئلة قيد الإضافة.')));
+(D.tq&&D.tq.length?`<details class="dt"><summary class="btn p">عرض الأسئلة المتوقعة (${D.tq.length})</summary>`+D.tq.map((q,i)=>`<div class="tq qz${i?'':' cur'}" data-a="${q.a}"><div class="qh">سؤال ${i+1} من ${D.tq.length}</div><h4>${q.q}</h4>${q.o.map((o,k)=>`<button class="opt" data-pick="${k}"><i>${'أبجدهو'[k]}</i>${o}</button>`).join('')}<p class="fb" hidden>${q.e||''}</p></div>`).join('')+'<div class="qnav"><button class="btn" data-go="-1">السابق</button><b class="streak" aria-live="polite"></b><button class="btn p" data-go="1">التالي</button></div><div class="xpt" aria-live="polite">XP <span>0</span> / '+D.tq.length+'</div><div class="xp"><i></i></div><div class="cup" hidden>'+svg('cup')+'<p></p></div></details><button class="btn" data-print>طباعة أسئلة الدرس</button>':nt('الأسئلة قيد الإضافة.')));
 const X=m.mid&&MX(),exp=X?sec(3,'شرح مبسط وشامل',X.lessonBody(m.mid)):sec(3,'شرح مبسط وشامل',D.ex&&D.ex.length?D.ex.map(([t,b])=>`<div class="st"><span class="sn">•</span><div><b>${t}</b><p>${b}</p></div></div>`).join(''):nt('الشرح قيد الإضافة.'));
 const qz=X?sec(4,'اختبر نفسك',X.quizCard(m.mid)):r.s=='phys'&&!(D.qz||[]).length?'':sec(4,'اختبر نفسك','<div class="qz" id="qz"></div>');
-const ws=sec(5,'أوراق العمل',D.ws&&D.ws.length?D.ws.map(w=>`<div class="ws"><span>${w.t}</span><div><a class="btn" href="${w.u}" target="_blank" rel="noopener">فتح</a><button class="btn" data-share data-t="${w.t}" data-u="${w.u}">مشاركة</button></div></div>`).join(''):nt('أوراق العمل قيد الإضافة.'));
+const ws=!(D.ws&&D.ws.length)&&(WS[key(r)]||[]).length?wsView(r):sec(5,'أوراق العمل',D.ws&&D.ws.length?D.ws.map(w=>`<div class="ws"><span>${w.t}</span><div><a class="btn" href="${w.u}" target="_blank" rel="noopener">فتح</a><button class="btn" data-share data-t="${w.t}" data-u="${w.u}">مشاركة</button></div></div>`).join(''):nt('أوراق العمل قيد الإضافة.'));
 return `<div class="sp">${bookPanel(r)}<div><div class="lh"><h2>${m.n}</h2><button class="btn" data-share data-t="${m.n}" data-u="">مشاركة الدرس</button></div>${ayn+tah+exp+qz+ws}</div></div>`}
 
 function quiz(id){const Q=(LES[id]||{}).qz||[],box=$('#qz');if(!box)return;if(!Q.length){box.innerHTML=nt('الاختبار قيد الإضافة.');return}
@@ -225,8 +275,8 @@ function render(){const r=route();head(r);let h;
 if(r.s)h=r.l?lvBox+lessonView(r):listView(r);
 else if(r.t)h=`<div class="ttl"><h2>اختر المادة</h2><p>${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="grid">`+subs(r.g,r.t).map(k=>choice([r.g,r.t,k].join('-'),k,S[k].w,bk({g:r.g,t:r.t,s:k}).n,k)).join('')+'</div>';
 else if(r.g)h=`<div class="ttl"><h2>اختر الفصل الدراسي</h2><p>${nm(G,r.g)}</p></div><div class="grid">`+T.map(([i,n])=>choice(r.g+'-'+i,'home',n,subs(r.g,i).map(k=>S[k].n).join('، '))).join('')+'</div>';
-else h='<section class="hero"><h1>مدار العلوم</h1><p>أربع مواد علمية في ثلاث مراحل، ومسار واحد واضح من الكتاب المدرسي إلى إتقان الدرس.</p></section><div class="grid">'+G.map(([i,n],k)=>choice(i,['phys','scope','planet'][k],['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة'][k],n+': الرياضيات والكيمياء والفيزياء والأحياء<br><span dir="ltr" class="badge">WORLD '+(k+1)+'</span> <span class="badge">[ متاح ]</span>')).join('')+'</div>';
-if(r.s)h=`<div class="world">[ ${S[r.s].w}  ]</div>`+(r.l?'':scene(r.s))+h;
+else h=homeScene()+'<section class="hero"><h1>مدار العلوم</h1><p>أربع مواد علمية في ثلاث مراحل، ومسار واحد واضح من الكتاب المدرسي إلى إتقان الدرس.</p></section><div class="grid">'+G.map(([i,n],k)=>choice(i,['phys','scope','planet'][k],['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة'][k],n+(i=='g3'?': الرياضيات والكيمياء والفيزياء':': الرياضيات والكيمياء والفيزياء والأحياء')+'<br><span class="badge">العالم '+(k+1)+'</span> <span class="badge">متاح</span>')).join('')+'</div>';
+if(r.s)h=`<div class="world">${S[r.s].w}</div>`+(r.l?'':scene(r.s))+h;
 exitPractice();$('#app').innerHTML=h;scrollTo(0,0);document.body.classList.remove('noscroll');if(r.l){quiz(r.l);paintLv()}if(MX())$('#app').querySelectorAll('.mx').forEach(e=>MX().typeset(e))}
 
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -246,10 +296,16 @@ document.getElementById('prn')?.remove();document.body.appendChild(box);print()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const q=b.closest('.tq');
 q.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.pick==q.dataset.a)x.classList.add('ok')});
 if(b.dataset.pick!=q.dataset.a)b.classList.add('no');const f=q.querySelector('.fb');f.hidden=!f.textContent;
-const d=q.closest('.dt'),all=d.querySelectorAll('.tq').length,ans=d.querySelectorAll('.tq .opt.ok').length,ok=ans-d.querySelectorAll('.tq .opt.no').length;
+const right=b.dataset.pick==q.dataset.a,d=q.closest('.dt');d.dataset.run=right?+(d.dataset.run||0)+1:0;
+d.querySelector('.streak').textContent=right?(d.dataset.run>1?'🔥 '+d.dataset.run+' متتالية':'إجابة صحيحة!'):'حاول في التالي';
+const all=d.querySelectorAll('.tq').length,ans=d.querySelectorAll('.tq .opt.ok').length,ok=ans-d.querySelectorAll('.tq .opt.no').length;
 d.querySelector('.xpt span').textContent=ok;d.querySelector('.xp i').style.width=ok/all*100+'%';
 if(ans==all){const c=d.querySelector('.cup');c.hidden=false;c.querySelector('p').textContent=`أنهيت الأسئلة: ${ok} من ${all}`;
 try{const m=done();m[route().l]=1;localStorage.setItem('mdr-done',JSON.stringify(m))}catch(_){}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const a=[...b.closest('.dt').querySelectorAll('.tq')],i=a.findIndex(x=>x.classList.contains('cur')),j=Math.min(a.length-1,Math.max(0,i+ +b.dataset.go));a[i].classList.remove('cur');a[j].classList.add('cur')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||!b.dataset.view)return;const row=b.closest('.ws'),old=row.nextElementSibling;
+if(old&&old.classList.contains('pdf')){old.remove();b.textContent='عرض هنا';b.setAttribute('aria-expanded',false);return}
+row.insertAdjacentHTML('afterend',`<iframe class="pdf" title="ورقة العمل" src="https://drive.google.com/file/d/${b.dataset.view}/preview"></iframe>`);b.textContent='إغلاق العرض';b.setAttribute('aria-expanded',true)});
 $('#th').onclick=()=>{const d=R.dataset.theme?R.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=d?'light':'dark';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
 try{const v=localStorage.getItem('mdr-th');if(v)R.dataset.theme=v}catch(e){}
 $('#sx').onclick=()=>$('#sh').close();
