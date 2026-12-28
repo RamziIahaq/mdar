@@ -499,7 +499,7 @@
           }
           closeModal(); app.inert = false; await reloadData(); toast('أهلًا ' + DB.user().name);
           const back = new URLSearchParams(location.search).get('back');
-          if (['chemistry', 'english', 'physics', 'biology'].includes(back)) location.href = 'exams/' + back + '.html';
+          if (['chemistry', 'english', 'physics', 'biology', 'math'].includes(back)) location.href = 'exams/' + back + '.html';
         } catch (e) { err.textContent = e.message; $('go').disabled = false; }
       };
     };
