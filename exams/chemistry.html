@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحديد الكيمياء</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap"><style>
+:root{--bg:#070a12;--bg2:#0e1322;--c:rgba(18,24,40,.65);--t:#eef1f8;--m:#a7afc4;--g:#f3c64f;--ok:#123d2b;--no:#4a1c26;--l:rgba(212,175,55,.22);color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f3ee;--bg2:#e9ecf5;--c:rgba(255,255,255,.75);--t:#10162a;--m:#4c546b;--g:#8a6a0f;--ok:#d5f2df;--no:#ffdcdc;--l:rgba(138,106,15,.28);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--t);font:17px/1.85 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;background:radial-gradient(60% 45% at 90% 0,rgba(212,175,55,.2),transparent 70%),radial-gradient(50% 45% at 0 60%,rgba(70,100,200,.18),transparent 70%),linear-gradient(var(--bg),var(--bg2)) var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background:repeating-radial-gradient(ellipse 130% 80% at 50% -20%,transparent 0 109px,var(--l) 110px,transparent 111px)}
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:8px}header a{color:var(--t);text-decoration:none}
+h1{text-align:center;font-size:clamp(34px,10vw,54px);margin:18px 0 8px;line-height:1.4;color:transparent;background:linear-gradient(100deg,var(--g) 35%,#fff1bd 50%,var(--g) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:s 6s linear infinite}
+@keyframes s{from{background-position:100% 0}to{background-position:-66.6% 0}}@media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{color:var(--g);margin:28px 0 8px;font-size:21px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 0;backdrop-filter:blur(16px)}nav button{flex:1;padding-inline:4px}
+button,header a{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--g);box-shadow:0 6px 22px -8px var(--g)}
+nav .on,.go{background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700}
+.box{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 14px 40px -18px #000a}
+.en{direction:ltr;text-align:left}.m{color:var(--m);font-size:15px}
+.w{cursor:pointer}.w b{font-size:20px;color:var(--g)}.hide .w:not(.show) .d{visibility:hidden}.known{border-color:#3fbf7f}
+.rule{border-inline-start:5px solid var(--g)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:8px}.right{background:var(--ok)}.wrong{background:var(--no)}
+progress{width:100%;accent-color:#d4af37}
+.row{padding:14px 0;border-bottom:1px solid var(--l)}.row:last-child{border:0}
+.when{font-weight:700;font-size:18px}.f{margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--g);text-align:center;font-weight:700;font-size:18px;unicode-bidi:isolate}
+mark{background:#f3c64f;color:#10131f;border-radius:6px;padding:0 6px}.ex{text-align:center;color:var(--m)}.ex b{color:var(--g);text-decoration:underline}
+nav button{font-size:14px;line-height:1.4}
+.chips{direction:rtl}
+</style></head><body><main>
+<header><a href="../index.html#finals">الاختبارات النهائية ←</a><button id="th">المظهر</button></header><style>nav{flex-wrap:wrap}nav button{flex:1 0 30%}summary{cursor:pointer;font-weight:700;color:var(--g)}</style><h1>تحديد الكيمياء</h1><nav></nav><div id="app"></div></main><script>
+const DATA="#1|الإلكترونات في الذرات\n@م\nالمبدأ الذي ينص على أنه من المستحيل معرفة سرعة ومكان الإلكترون في الوقت نفسه|مبدأ هايزنبرج للشك|مبدأ باولي|مبدأ أوفباو|قاعدة هوند\nالحالة التي تكون إلكترونات الذرة فيها في أدنى طاقة تسمى|حالة الاستقرار|حالة الإثارة|الحالة الخاملة|الحالة النشطة\nالتوزيع الإلكتروني لعنصر الكربون C₆|1s²2s²2p²|1s²2s²2p⁵|1s²2s²2p³|1s²2s²2p⁶\nالتوزيع الإلكتروني الصحيح لعنصر N₇ هو|1s²2s²2p³|1s²2s³2p¹|1s²2s²2p⁶|1s²2s⁵\nالضوء هو نوع من الإشعاع الكهرومغناطيسي ذو طبيعة|موجية وجسيمية|خالية تماماً|جسيمية فقط|موجية فقط\nأقصر مسافة بين قمتين متتاليتين أو قاعين متتاليين|الطول الموجي|التردد|سعة الموجة|الرابطة\nأقل كمية من الطاقة يمكن أن تكتسبها الذرة أو تفقدها|الكم|الفوتون|التردد|الفولت\nعدد إلكترونات المستوى الفرعي f|14|6|10|12\n@ص\nيتسع المستوى الفرعي p لـ 6 إلكترونات|✓\nيرمز لعدد الكم الرئيسي بالرمز n|✓\n#2|الجدول الدوري\n@م\nتسمى عناصر المجموعة السابعة عشرة في الجدول الدوري|هالوجينات|النبيلة|خاملة|غازات\nالصفوف الأفقية في الجدول الدوري تسمى|الدورات|مجموعة|فئة|إلكترونات\n@ص\nتسمى عناصر المجموعة الثامنة عشرة في الجدول الدوري الغازات النبيلة|✓\nيقل نصف القطر الذري في الجدول الدوري كلما انتقلنا من اليسار إلى اليمين|✓\nعناصر الذهب والفضة والحديد من اللافلزات|✗\nالدورات هي الصفوف الأفقية في الجدول الدوري|✓\n@ق\nاكتب التوزيع الإلكتروني ورقم الدورة والمجموعة والفئة لعنصر <bdi>₁₁Na</bdi>|<span dir=ltr>1s² 2s² 2p⁶ 3s¹</span><br>الدورة: 3<br>المجموعة: 1<br>الفئة: s\n#3|المركبات الأيونية والفلزات\n@م\nالكاتيون هو|الأيون الموجب|الذرة المتعادلة|الأيون السالب|إلكترونات التكافؤ\nماذا يسمى الأيون الموجب؟|كاتيون|أنيون|جزيء|حمض\n@ص\nيسمى الأيون الموجب بالكاتيون|✓\nمن أمثلة المركبات الأيونية NaCl|✓\nمن خواص الفلزات أنها قابلة للطرق والسحب والتوصيل للكهرباء|✓\nالفلزات غالباً رديئة التوصيل للكهرباء|✗\nNaCl مركب أيوني|✓\nالرابطة الأيونية هي التي تنشأ بين الفلز واللافلز|✓\n#4|الروابط التساهمية\n@م\nاسم المركب الجزيئي CO₂|ثاني أكسيد الكربون|ثاني أكسيد الكبريت|أكسيد الكبريت|أكسيد الكبريت الكربون\n#5|الحسابات الكيميائية\n@ص\nالحسابات الكيميائية تدرس العلاقة بين المواد المتفاعلة فقط|✗\nالصيغة الأولية تبين أبسط نسبة عددية صحيحة لذرات العناصر|✓\n#6|حالات المادة\n@م\nمن خواص السوائل|جميع ما سبق|التوتر السطحي|التماسك|التلاصق\nأي حالات المادة لها شكل وحجم ثابتان؟|الصلبة|الغازية|السائلة|البلازما فقط\nما الحالة التي تأخذ شكل الوعاء ولها حجم ثابت؟|السائلة|الصلبة|الغازية|لا شيء مما سبق\nماذا يسمى تحول السائل إلى غاز؟|التبخر|التجمد|التكاثف|الانصهار\nماذا يسمى تحول الغاز إلى سائل؟|التكاثف|التسامي|الانصهار|التجمد\nأي العبارات تصف الغاز؟|جسيمات متباعدة|له شكل ثابت|له حجم ثابت|جسيماته متراصة جداً\n@ص\nكثافة السوائل أكبر من الصلبة|✗\nالانصهار والتبخر هما حالتان ماصتان للحرارة|✓\n#7|الغازات\n@م\nهو علاقة بين الضغط والحجم عند ثبوت درجة الحرارة|بويل|جاي لوساك|شارل|قانون الغازات العام\n@ص\nقانون الغازات العام علاقة بين درجة الحرارة والضغط فقط|✗\n@ق\nإذا كانت الكتلة المولية للأمونيا <bdi>NH₃</bdi> هي <bdi>17 g/mol</bdi> ولكلوريد الهيدروجين <bdi>HCl</bdi> هي <bdi>36.5 g/mol</bdi>، فاحسب نسبة معدل انتشارهما|نسبة معدل انتشار <bdi>NH₃</bdi> إلى <bdi>HCl</bdi>:<br><span dir=ltr>√(36.5 / 17) ≈ 1.47</span>";
+const NAMES={'م':'اختيار','ص':'صح وخطأ','ح':'مصطلحات','ق':'مقالي'};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const q=(k,t,a,o)=>`<div class="box q" data-k="${k}" data-a="${a}"><div>${t}</div><div class="opts">${o.map(x=>`<button><bdi>${x}</bdi></button>`).join('')}</div></div>`;
+/* الدرس: # فصل · ! بطاقة · = معادلة · ★ خلاصة */
+const LES=`!الموجة والضوء
+الطول الموجي: المسافة بين قمتين متتاليتين. التردد: عدد الموجات في الثانية ووحدته مقلوب الثانية. سعة الموجة: ارتفاع القمة عن خط الأصل.
+كل ما زاد الطول الموجي قل التردد.
+=c = λ f
+!الطاقة والذرة
+الكم أقل طاقة تكتسبها أو تفقدها الذرة. الفوتون جسيم بلا كتلة يحمل كمّاً من الطاقة.
+أدنى طاقة تسمى حالة الاستقرار، وإذا اكتسبت طاقة صارت مثارة. كل ما كبر المدار زادت الطاقة، والنزول للمستوى الثاني يعطي ضوء مرئي (بالمر).
+هايزنبرج: ما نقدر نعرف مكان الجسيم وسرعته معاً بدقة.
+!المستويات
+الرقم الرئيسي n. المستوى الثالث فيه 3 مستويات ثانوية.
+s كروي وله مجال واحد، p له 3 مجالات (6 إلكترونات)، d له 5 مجالات، وf له 7.
+!قواعد التوزيع
+أوفباو: نعبي الأقل طاقة أول. باولي: المجال يشيل إلكترونين باتجاهين متعاكسين. هوند: نوزع فرادى قبل الإزدواج.
+إلكترونات التكافؤ هي اللي بأكبر مستوى، وتحدد الخواص الكيميائية.
+#
+!تاريخ الجدول
+نيولاندز رتب بالكتلة الذرية. مندليف رتب بالكتلة وتنبأ بعناصر جديدة. موزلي رتب بالعدد الذري.
+!شكل الجدول
+7 دورات (صفوف) و18 مجموعة (أعمدة). تشابه الخواص في المجموعة.
+المجموعة 1 قلوية، 2 قلوية أرضية، 17 هالوجينات، 18 غازات نبيلة. من 3 إلى 12 انتقالية. 1 و2 ومن 13 إلى 18 ممثلة.
+!تعرف مكان العنصر
+أكبر رقم مستوى = الدورة. آخر حرف = الفئة.
+!التدرج
+في الدورة من اليسار لليمين: يقل نصف القطر وتزيد الكهروسالبية. في المجموعة للأسفل: يكبر الحجم وتقل الكهروسالبية.
+طاقة التأين لانتزاع إلكترون، والثانية أكبر من الأولى. الفلور أعلى كهروسالبية.
+#
+!الأيونات
+تفقد إلكترون: أيون موجب (كاتيون). تكسب إلكترون: أيون سالب (أنيون).
+المجموعة 1 شحنتها +1، و2 شحنتها +2، و15 شحنتها −3، و16 شحنتها −2، و17 شحنتها −1. ومجموع شحنات المركب صفر.
+!الرابطة الأيونية
+بين فلز ولافلز. تكوينها طارد للطاقة. درجة انصهارها عالية، وتوصل الكهرباء إذا ذابت أو انصهرت، مو وهي صلبة.
+الشبكة البلورية ترتيب ثلاثي الأبعاد، وطاقتها هي طاقة فصل أيوناتها.
+!التسمية
+بالعربي: اسم السالب ثم الموجب، ونضيف (يد) للسالب: كلوريد الصوديوم.
+!الرابطة الفلزية
+أيونات موجبة وسط بحر إلكترونات حرة. السبيكة خليط له خواص فلزية مثل الفولاذ.
+#
+!الرابطة التساهمية
+مشاركة إلكترونات، غالباً بين لافلزات، وفرق الكهروسالبية أقل من 1.7. الهالوجين يكون رابطة واحدة.
+!سيجما وباي
+الأحادية سيجما. الثنائية سيجما وباي. الثلاثية سيجما واثنين باي.
+كل ما زادت الروابط قصرت الرابطة وزادت طاقتها. مثال الثلاثية: النيتروجين.
+!الشكل والتهجين
+VSEPR: تنافر أزواج التكافؤ يحدد الشكل. 4 مناطق حول الذرة تعني sp³ مثل الميثان.
+الرنين: أكثر من تركيب لويس، يختلف في مكان الإلكترونات لا الذرات.
+!استثناءات الثمانية
+PCl₅ أكثر من ثمانية، وBH₃ أقل، ويكملها برابطة تناسقية.
+!الأحماض
+ثنائي: هيدروجين وعنصر (HF). أكسجيني: فيه أيون أكسجيني (HClO₃ حمض الكلوريك).
+#
+!الأساس
+قانون حفظ الكتلة: كتلة المتفاعلات = كتلة النواتج. ولازم معادلة موزونة.
+!المحددة والمردود
+المحددة تخلص أول وتحدد الناتج، والباقية فائضة. النظري بالحساب، والفعلي من التجربة.
+=percent yield = actual / theoretical × 100
+!الصيغ
+الأولية أبسط نسبة، والجزيئية العدد الفعلي.
+=n = molecular molar mass / empirical molar mass
+للأولية من النسب: اقسم كل نسبة على كتلة العنصر، ثم اقسم على الأصغر.
+!الملح المائي
+مركب أيوني فيه ماء محتجز، وبالتسخين يصير لامائي.
+#
+!الحركة الجزيئية
+الغاز جسيمات متباعدة تتصادم تصادم مرن. درجة الحرارة مقياس متوسط الطاقة الحركية، والطاقة الحركية تعتمد على الكتلة والسرعة.
+!الضغط
+البارومتر للجوي، والمانومتر للمحصور، ووحدته باسكال. دالتون: الضغط الكلي مجموع الجزئية.
+=rate A / rate B = √(molar mass B / molar mass A)
+!القوى بين الجزيئية
+التشتت (لندن) أضعفها، ثم ثنائية القطب (HCl)، ثم الهيدروجينية (H مع F أو O أو N).
+!السوائل والصلبة
+اللزوجة مقاومة الجريان وتقل بالحرارة. التوتر السطحي طاقة زيادة المساحة. التماسك بين المتشابهة، والتلاصق بين المختلفة.
+البلورية مرتبة (أصغرها وحدة البناء)، وغير البلورية عشوائية. التأصل: أشكال للعنصر في نفس الحالة.
+!تغيرات الحالة
+ماصة: انصهار، تبخر، تسامي. طاردة: تجمد، تكاثف، ترسب. النقطة الحرجة بعدها ما يكون الماء سائل.
+#
+!القوانين (الحرارة بالكلفن)
+بويل: الحرارة ثابتة، علاقة عكسية.
+=P₁V₁ = P₂V₂
+شارل: الضغط ثابت، طردية.
+=V₁/T₁ = V₂/T₂
+جاي لوساك: الحجم ثابت، طردية.
+=P₁/T₁ = P₂/T₂
+العام: كمية الغاز ثابتة.
+=P₁V₁/T₁ = P₂V₂/T₂
+المثالي:
+=PV = nRT
+!الكلفن والظروف المعيارية
+نجمع 273 على المئوي. الظروف المعيارية 273 K و1 atm، والمول يشغل 22.4 L (الحجم المولاري). أفوجادرو: الحجوم المتساوية فيها نفس عدد الجسيمات.
+=n = V / 22.4
+!أمثلة ومثالي وحقيقي
+الكرة بالبرد: شارل. قدر الضغط: جاي لوساك. التنفس: بويل. الحقيقي يبعد عن المثالي عند ضغط عالي وحرارة منخفضة.`.split('\n#\n').map(c=>c.split('\n!').map(x=>x.replace(/^!/,'')).map(x=>{const [t,...l]=x.split('\n');return`<div class="box rule"><div class="when">${t}</div>${l.map(y=>y[0]=='='?`<div class="f" dir="ltr">${y.slice(1)}</div>`:`<p>${y}</p>`).join('')}</div>`}).join(''));
+const nav=document.querySelector('nav');
+const add=(n,h)=>{nav.insertAdjacentHTML('beforeend',`<button>${n}</button>`);app.insertAdjacentHTML('beforeend',`<section>${h}</section>`)};
+DATA.slice(1).split('\n#').forEach(c=>{const [head,...parts]=c.split('\n@');const [n,title]=head.split('|');
+let body='',chips='<button data-f="د">الدرس</button><button data-f="">كل الأسئلة</button>';
+parts.forEach(p=>{const [k,...l]=p.split('\n').filter(x=>x);chips+=`<button data-f="${k}">${NAMES[k]} (${l.length})</button>`;const terms=l.map(x=>x.split('|')[1]);
+body+=l.map(x=>{const [t,a,...w]=x.split('|');
+if(k=='ق')return`<div class="box es" data-k="ق"><div class="when">${t}</div><button class="peek">أظهر الجواب</button><div hidden><bdi>${a}</bdi></div></div>`;
+if(k=='ص')return q(k,t,a,['✓','✗']);
+if(k=='ح')return q(k,t,a,mix([a,...mix(terms.filter(y=>y!=a)).slice(0,3)]));
+return q(k,t,a,mix([a,...w]).sort((x,y)=>x.includes('ما سبق')-y.includes('ما سبق')))}).join('')});
+chips+='<button class="go" data-f="ر">مراجعة الفصل</button>';
+body=`<div data-k="د">${LES[n-1]}</div>`+body+'<div data-k="ر" class="rev"><div class="box sc">مراجعة عشوائية من هذا الفصل · صح: <b>0</b> من <span></span></div><button class="go redo">أسئلة جديدة</button><div class="list"></div></div>';
+add('فصل '+n,`<h2>الفصل ${n}: ${title}</h2><div class="opts chips" dir="rtl">${chips}</div><div class="box sc">صح: <b>0</b> من <span></span> <button class="again">إعادة</button></div>${body}`)});
+add('اختبار','<div class="box sc">20 سؤال عشوائي: <b>0</b> من <span></span></div><button class="go" id="new">أسئلة جديدة</button><div id="ex"></div>');
+const S=[...app.children],N=[...nav.children],last=S.length-1;
+const show=i=>{S.forEach((s,j)=>s.hidden=i!=j);N.forEach((b,j)=>b.classList.toggle('on',i==j));scrollTo(0,0)};N.forEach((b,i)=>b.onclick=()=>show(i));
+const count=box=>{const c=box.querySelector(':scope>.sc'),l=box.querySelectorAll(box.matches('.rev')||box===S[last]?'.q':':scope>.q');c.querySelector('b').textContent=[...l].filter(x=>x.dataset.ok=='1').length;c.querySelector('span').textContent=l.length};
+const clean=x=>{delete x.dataset.ok;x.querySelectorAll('button').forEach(b=>b.className='')};
+const pick=(from,k,to)=>{to.innerHTML='';mix(from).slice(0,k).forEach(x=>{const c=x.cloneNode(true);c.hidden=false;clean(c);to.append(c)})};
+function exam(){pick(S.slice(0,last).flatMap(s=>[...s.querySelectorAll(':scope>.q')]),20,ex);count(S[last])}
+const review=s=>{const r=s.querySelector('.rev');pick([...s.querySelectorAll(':scope>.q')],15,r.querySelector('.list'));count(r)};
+const view=(s,f)=>{s.querySelectorAll(':scope>[data-k]').forEach(x=>x.hidden=f==''?'در'.includes(x.dataset.k):x.dataset.k!=f);s.querySelector(':scope>.sc').hidden=f=='د'||f=='ر'};
+app.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const s=b.closest('section');
+if(b.id=='new')return exam();if(b.classList.contains('redo'))return review(s);if(b.className=='peek'){b.nextElementSibling.hidden=false;b.hidden=true;return}
+if('f' in b.dataset)return view(s,b.dataset.f);
+if(b.classList.contains('again')){s.querySelectorAll(':scope>.q').forEach(clean);count(s);return}
+const x=b.closest('.q');if(!x||x.dataset.ok)return;const g=b.textContent==x.dataset.a;x.dataset.ok=g?1:0;if(!g)b.classList.add('wrong');x.querySelectorAll('button').forEach(y=>{if(y.textContent==x.dataset.a)y.classList.add('right')});count(x.closest('.rev')||s)};
+S.slice(0,last).forEach(s=>{count(s);review(s);view(s,'د')});
+exam();show(0);
+try{const v=localStorage.getItem('mdr-th');if(v)document.documentElement.dataset.theme=v}catch(e){}
+th.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
+</script><style>.lk{display:none!important}.shut{opacity:.45}.gate{position:sticky;bottom:8px;z-index:3;border-color:var(--g);background:var(--bg2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.gate progress{width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:24px;z-index:20;text-align:center;background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700;border-radius:16px;padding:14px}</style>
+<script>(()=>{
+const PAGE='chemistry',KEY='mdr-lock-'+PAGE,nav=[...document.querySelectorAll('nav button')];
+let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const units=[];let final,eng=PAGE=='english';
+if(eng){let u;[...quiz.children].forEach(e=>{if(e.tagName=='H2'){u={name:e.textContent,head:e,els:[],qs:[]};units.push(u)}else if(u){u.els.push(e);if(e.classList.contains('q'))u.qs.push(e)}});final=nav[3]}
+else{const S=[...app.children];const [idx,last]={chemistry:[[0,1,2,3,4,5,6],7],biology:[[0,1,2,3,4],6],physics:[[1,2,3],4]}[PAGE];
+idx.forEach(i=>units.push({name:nav[i].textContent,btn:nav[i],box:S[i],qs:[...S[i].querySelectorAll(':scope>.q')]}));final=nav[last]}
+const key=(u,q)=>u+'|'+q.firstElementChild.textContent+'|'+q.dataset.a;
+const good=q=>('ok'in q.dataset||'d'in q.dataset)&&!q.querySelector('.wrong');
+const left=i=>units[i].qs.filter((q,j)=>!done.has(key(i,q))).length;
+const open=i=>units.slice(0,i).every((u,j)=>!left(j));
+let toastT;const toast=m=>{document.getElementById('toast')?.remove();const d=document.createElement('div');d.id='toast';d.textContent=m;document.body.append(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3500)};
+const why=i=>{const j=units.findIndex((u,k)=>left(k));return `🔒 مقفل. خلّص «${units[j].name.replace('🔒 ','')}» كله صح أول، باقي ${left(j)}`};
+units.forEach((u,i)=>{const g=document.createElement('div');g.className='box gate';g.innerHTML='<b></b><button>أعد الغلط</button><progress></progress>';u.gate=g;
+if(eng){(u.els[u.els.length-1]).after(g);u.els.push(g)}else u.box.append(g);
+g.querySelector('button').onclick=()=>{const w=u.qs.filter(q=>q.querySelector('.wrong'));w.forEach(q=>{delete q.dataset.ok;delete q.dataset.d;q.querySelectorAll('button').forEach(b=>b.classList.remove('wrong','right'));q.querySelectorAll('.why,:scope>.m').forEach(x=>x.hidden=true)});if(w.length){w[0].hidden=false;w[0].scrollIntoView({block:'center'})}else toast('ما عندك أغلاط هنا')}});
+let was=units.map((u,i)=>open(i)),finalWas=units.every((u,i)=>!left(i));
+function paint(say){units.forEach((u,i)=>{const o=open(i),n=u.qs.length,r=n-left(i);
+u.gate.querySelector('b').textContent=r==n?'✅ خلصت هذا الجزء كامل':`صح ${r} من ${n} · باقي ${n-r} وينفتح اللي بعده`;const p=u.gate.querySelector('progress');p.max=n;p.value=r;
+if(eng){u.els.forEach(e=>e.classList.toggle('lk',!o));u.head.textContent=(o?'':'🔒 ')+u.name}else{u.btn.classList.toggle('shut',!o);u.btn.textContent=(o?'':'🔒 ')+u.name}
+if(say&&o&&!was[i])toast(`🎉 انفتح «${u.name}»`);was[i]=o});
+const all=units.every((u,i)=>!left(i));final.classList.toggle('shut',!all);if(say&&all&&!finalWas)toast('🏆 خلصت الكل، انفتح الاختبار');finalWas=all}
+nav.forEach(b=>b.addEventListener('click',e=>{const i=units.findIndex(u=>u.btn==b);if((b==final&&!finalWas)||(i>0&&!open(i))){e.stopImmediatePropagation();toast(why())}},true));
+units.forEach((u,i)=>u.qs.forEach(q=>{if(done.has(key(i,q)))[...q.querySelectorAll('.opts button')].find(b=>b.textContent==q.dataset.a)?.click()}));
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const i=units.findIndex(u=>u.qs.includes(q));if(i<0||!good(q))return;done.add(key(i,q));try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}paint(true)});
+paint(false);
+})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/math/config.js"></script>
+<script src="../js/math/db.js"></script>
+<script src="../js/exam-gate.js"></script>
+</body></html>

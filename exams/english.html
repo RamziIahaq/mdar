@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحديد الإنجليزي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap"><style>
+:root{--bg:#070a12;--bg2:#0e1322;--c:rgba(18,24,40,.65);--t:#eef1f8;--m:#a7afc4;--g:#f3c64f;--ok:#123d2b;--no:#4a1c26;--l:rgba(212,175,55,.22);color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f3ee;--bg2:#e9ecf5;--c:rgba(255,255,255,.75);--t:#10162a;--m:#4c546b;--g:#8a6a0f;--ok:#d5f2df;--no:#ffdcdc;--l:rgba(138,106,15,.28);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--t);font:17px/1.85 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;background:radial-gradient(60% 45% at 90% 0,rgba(212,175,55,.2),transparent 70%),radial-gradient(50% 45% at 0 60%,rgba(70,100,200,.18),transparent 70%),linear-gradient(var(--bg),var(--bg2)) var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background:repeating-radial-gradient(ellipse 130% 80% at 50% -20%,transparent 0 109px,var(--l) 110px,transparent 111px)}
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:8px}header a{color:var(--t);text-decoration:none}
+h1{text-align:center;font-size:clamp(34px,10vw,54px);margin:18px 0 8px;line-height:1.4;color:transparent;background:linear-gradient(100deg,var(--g) 35%,#fff1bd 50%,var(--g) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:s 6s linear infinite}
+@keyframes s{from{background-position:100% 0}to{background-position:-66.6% 0}}@media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{color:var(--g);margin:28px 0 8px;font-size:21px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 0;backdrop-filter:blur(16px)}nav button{flex:1;padding-inline:4px}
+button,header a{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--g);box-shadow:0 6px 22px -8px var(--g)}
+nav .on,.go{background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700}
+.box{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 14px 40px -18px #000a}
+.en{direction:ltr;text-align:left}.m{color:var(--m);font-size:15px}
+.w{cursor:pointer}.w b{font-size:20px;color:var(--g)}.hide .w:not(.show) .d{visibility:hidden}.known{border-color:#3fbf7f}
+.rule{border-inline-start:5px solid var(--g)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:8px}.right{background:var(--ok)}.wrong{background:var(--no)}
+progress{width:100%;accent-color:#d4af37}
+.row{padding:14px 0;border-bottom:1px solid var(--l)}.row:last-child{border:0}
+.when{font-weight:700;font-size:18px}.f{margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--g);text-align:center;font-weight:700;font-size:18px;unicode-bidi:isolate}
+mark{background:#f3c64f;color:#10131f;border-radius:6px;padding:0 6px}.ex{text-align:center;color:var(--m)}.ex b{color:var(--g);text-decoration:underline}
+nav button{font-size:14px;line-height:1.4}
+</style></head><body><main>
+<header><a href="../index.html#finals">الاختبارات النهائية ←</a><button id="th">المظهر</button></header><h1>تحديد الإنجليزي</h1>
+<nav><button data-t="0" class="on">المعاني</button><button data-t="1">القواعد والأسئلة</button><button data-t="2">المقالي</button><button data-t="4">القطعة</button><button data-t="3">اختبار</button></nav>
+<section id="s0"><button id="h">اختبر نفسك (إخفاء المعاني)</button> <span class="m">اضغط الكلمة يطلع معناها</span><div id="words"></div></section>
+<section id="s1" hidden><div class="box">صح: <b id="ok">0</b> من <b id="tot"></b> <progress id="pg" value="0"></progress><button id="miss">أغلاطي فقط</button> <button id="reset">إعادة</button></div><div id="quiz"></div></section>
+<section id="s2" hidden></section>
+<section id="s4" hidden><div class="box rule en"><h2>The Flavorist</h2><p>Do you have an artistic flair and an interest in science? Do you have a strong sense of taste, smell, and imagination? Then you might make an ideal flavorist. A flavorist is a person who creates natural and artificial flavorings that go into foods. Their work entails first identifying the individual chemicals found in nature. Then they recreate the flavors using different chemical combinations. Such manufactured flavors often last longer, have a stronger flavor, and smell better than flavors found in nature. These flavors can also avoid the allergens sometimes contained in natural flavors.</p><p>According to Carol Militescu, a senior flavorist, there is not one single way to create a flavor. "Different chemical combinations can make the same flavor. You might think the flavors are identical, but how you put the chemicals together makes them very different." Militescu says that to be a successful flavorist, it is essential that you "think outside the box."</p></div><button id="tr">أظهر الترجمة</button><div id="ar" class="box" hidden><p>هل عندك حس فني واهتمام بالعلوم؟ وهل عندك حاسة تذوق وشم وخيال قوية؟ إذن ممكن تكون خبير نكهات مثالي. خبير النكهات شخص يبتكر نكهات طبيعية وصناعية تضاف للأطعمة. شغله يبدأ بتحديد المواد الكيميائية الموجودة في الطبيعة، ثم يعيد صنع النكهات بتركيبات كيميائية مختلفة. هذي النكهات المصنعة غالباً تدوم أطول ونكهتها أقوى ورائحتها أحسن من الطبيعية، وممكن تتجنب مسببات الحساسية الموجودة أحياناً في النكهات الطبيعية.</p><p>تقول كارول ميليتيسكو، وهي خبيرة نكهات أولى، إنه ما فيه طريقة وحدة لصنع النكهة. تركيبات كيميائية مختلفة ممكن تعطي نفس النكهة. ممكن تظنها متطابقة، لكن طريقة تركيب المواد تخليها مختلفة جداً. وتقول إن خبير النكهات الناجح لازم «يفكر خارج الصندوق».</p></div><div class="box">صح: <b id="pok">0</b> من <b id="ptot"></b> <button id="preset">إعادة</button></div><div id="pq"></div></section>
+<section id="s3" hidden><div class="box">15 سؤال عشوائي مثل جو الاختبار. <button class="go" id="start">ابدأ</button></div><div id="exam"></div></section>
+</main>
+<script>
+const W=`#إعادة التدوير
+a hassle|شي مزعج ومتعب تسويه|something inconvenient to do
+I guess.|يعني.. ممكن (موافقة بدون حماس)|unenthusiastic agreement
+a no-brainer|شي واضح ما يحتاج تفكير|an obvious answer or solution
+chuck|يرمي|throw out
+lame|سيئ، ضعيف|bad, inadequate
+a piece of cake|سهل مرة|very easy
+#الشغل
+in a bind|في موقف صعب (ورطة)|in a difficult situation
+help me out|ساعدني، سو لي معروف|do me a favor
+cover|يأخذ مكان أحد (بالشغل)|take someone's place
+keep it to yourself|لا تقول لأحد|not tell anyone
+No kidding?|من جد؟|Really?
+jump ship|يترك وظيفته فجأة|leave a job suddenly
+take off|يمشي، يغادر|leave
+Will do.|أبشر، بسويها|I will do it
+#التلفزيون
+get a kick out of|يستمتع بـ|enjoy
+remote|الريموت|remote control
+bugs|يزعج|annoys
+all|مرة، تماماً|very, completely
+C'mon.|يلا|Come on
+couch potato|كسول يطالع التلفزيون كثير|someone who watches too much TV
+Nah.|لا|No
+#الطيران
+red-eye|رحلة طيران طول الليل|overnight flight
+crummy|سيئ|bad
+don't get it|ما أفهم|don't understand
+a drag|شي محبط|a disappointment
+Awesome!|رهيب!|Terrific!
+#المراسلة
+Hold on.|انتظر لحظة|Wait a moment
+hang out|يقضي وقت مع أصحابه|spend time together
+get it|يفهم|understand
+got the hang of it|بدأ يتقنها|started to understand it
+#السرقة والأمان
+easy mark|ضحية سهلة|likely victim
+by accident|بالغلط|not on purpose
+let your guard down|ما تنتبه كفاية|not be careful enough
+nabbed|انسرق|stolen
+Are you kidding?|تمزح؟|Are you joking?
+Come on.|خلك جاد|Please be serious
+I'm positive.|أنا متأكد|I'm certain`;
+words.innerHTML=W.split('\n').map(l=>{if(l[0]=='#')return`<h2>${l.slice(1)}</h2>`;const[a,b,c]=l.split('|');return`<div class="box w"><b dir="ltr">${a}</b><div class="d">${b}<div class="m en">= ${c}</div></div></div>`}).join('');
+words.onclick=e=>e.target.closest('.w')?.classList.toggle('show');
+h.onclick=()=>{const x=s0.classList.toggle('hide');h.textContent=x?'أظهر المعاني':'اختبر نفسك (إخفاء المعاني)';document.querySelectorAll('.show').forEach(e=>e.classList.remove('show'))};
+
+/* القاعدة تبدأ بـ # ، والسؤال: الجملة|الخيارات|الصح|السبب */
+const Q=`#1. شكل الفعل بعد كلمات معينة|enjoy / advise + فعل ing. و remember (تذكر تسوي) + to. و would rather و may + الفعل المجرد.
+They enjoy ___ to music.|listen,listens,listened,listening|listening|بعد enjoy نحط ing
+The doctor advised ___ low-fat milk.|drink,drinking,drank,drinks|drinking|بعد advise نحط ing
+Please, remember ___ your homework.|bring,brings,to bring,bringing|to bring|تذكر تسوي شي: to
+I would rather ___ the movie at home.|watch,watching,watches,watched|watch|would rather + مجرد
+#2. المضارع (بسيط ومستمر)|المواعيد والعادات: مضارع بسيط (مع he/she/it نزيد s). يصير الحين (now / at the moment): am/is/are + ing.
+Our train ___ at 9:00 a.m.|leave,leaves,leaving,left|leaves|موعد ثابت ومفرد
+He is ___ lunch now.|eat,eats,ate,eating|eating|is + ing
+Ali ___ for the bus at the moment.|waits,is waiting,will waiting,are waiting|is waiting|at the moment وعلي مفرد
+#3. if الشرطية|حقيقة: if + مضارع ، مضارع. المستقبل: if + مضارع ، will/may + مجرد.
+If you heat water, it ___.|boil,boils,boiled,boiling|boils|حقيقة علمية
+If it ___ tomorrow, we will stay at home.|rain,rained,rains,raining|rains|بعد if مضارع
+If Sara doesn't study hard, she may ___ the exam.|fail,fails,failed,failing|fail|بعد may مجرد
+#4. الاقتراح والطلب|suggest / recommended / important + that + شخص + الفعل مجرد (بدون s). و want you to + مجرد.
+I suggested that she ___ hard.|study,studies,studied,studying|study|مجرد حتى مع she
+It is recommended that we ___ on time.|are,is,am,be|be|المجرد من are هو be
+It is important that Ali ___ the meeting.|attending,attend,attends,attended|attend|مجرد بدون s
+I want you to ___ a new job.|found,finding,find,finds|find|to + مجرد
+#5. السؤال الذيلي|الجملة مثبتة: الذيل منفي. الجملة منفية: الذيل مثبت. وبنفس الفعل المساعد.
+He listens carefully, ___?|does he,is he,doesn't he,isn't he|doesn't he|مضارع مثبت
+They don't play, ___?|do they,don't they,they do,aren't they|do they|منفية فالذيل مثبت
+She ___ a teacher, isn't she?|did,does,can,is|is|الذيل isn't
+#6. الإلزام|must / have to = لازم. mustn't = ممنوع. need to = تحتاج. don't need to = مو لازم.
+You ___ wear a seatbelt when you drive.|shouldn't,have to,mustn't,need to|have to|إلزام بالقانون (هذا جواب النموذج)
+We ___ wear a uniform in the school.|must,need to,mustn't,needn't to|must|نظام المدرسة
+You ___ smoke in the hospital.|have to,must,need to,mustn't|mustn't|ممنوع
+I don't ___ take my passport. ID card is ok.|needn't,must,need to,mustn't|need to|don't need to = مو لازم
+#7. الظروف|Frankly = بصراحة (أول الجملة). enough = كفاية (بعد الصفة).
+___, I'm disappointed in the quality of these clothes.|Frankly,very,so,enough|Frankly|بصراحة
+Is your coffee hot ___?|very,actually,hardly,enough|enough|بعد الصفة
+#8. المستقبل|going to (خطة): am مع I، is مع المفرد، are مع الجمع، وبعدها مجرد. will: قرار سريع أو توقع.
+I am going to ___ to London.|travel,traveled,travels,traveling|travel|going to + مجرد
+They ___ going to play football.|am,is,are,was|are|جمع
+___ he going to buy this car?|Am,Is,Are,Were|Is|he مفرد
+___ is he going to leave? (Next week)|Who,Where,When,What|When|الجواب وقت
+___ is going to travel with him? (His friend)|Who,Where,When,What|Who|الجواب شخص
+I'm thirsty. Maybe I ___ a drink.|buying,buys,will buy,am going to buy|will buy|قرار سريع مع maybe
+I ___ visit my uncle next Friday.|going to,am going to,is going to,are going to|am going to|I تاخذ am
+My father ___ meet his friend tomorrow.|will,is going to,are going to,am going to|is going to|خطة ومفرد
+Hurry! They ___ be here soon!|will,going to,is going to,won't|will|توقع
+#9. حروف الجر وأدوات التعريف|to = إلى شخص. for = لأجل. an قبل صوت متحرك. the لشي معروف أو سبق ذكره، ومع البحار.
+Ali wrote an email ___ Ahmed.|for,on,into,to|to|أرسل إلى
+My father bought a new mobile ___ me.|for,on,into,to|for|اشترى لي
+Jeddah is a city on ___ Red Sea.|a,an,the,no article|the|البحار
+It might rain so take ___ umbrella with you.|a,an,the,no article|an|umbrella تبدأ بمتحرك
+I bought ___ shirt.|a,an,the,no article|a|أول مرة نذكره
+___ shirt is blue. (the one I bought)|A,An,The,no article|The|ذُكر قبل
+#10. ضمائر الوصل|who للعاقل الفاعل. whom للعاقل المفعول (بعده فاعل). which/that لغير العاقل.
+This is the boy ___ broke the window.|who,which,where,whom|who|عاقل وبعده فعل
+The house ___ she lives in is huge.|who,which,whose,whom|which|غير عاقل
+Do you know the man ___ is talking with Ali?|who,which,where,whom|who|عاقل وبعده فعل
+He needs a computer ___ works well.|who,that,where,whom|that|غير عاقل
+This is the teacher ___ I met.|whose,where,when,whom|whom|بعده فاعل I
+#11. المبني للمجهول|be + التصريف الثالث (was broken / has been closed / will be published).
+The car was ___ yesterday.|break,broke,broken,breaking|broken|تصريف ثالث
+The window has been ___.|close,closed,closing,been closed|closed|تصريف ثالث
+These books will ___ at the weekend.|publish,published,be published,been published|be published|will be + ثالث
+Dates ___ grown in Alahssa.|am,is,are,was|are|Dates جمع
+The TV needs to be ___.|fix,fixes,fixed,fixing|fixed|be + ثالث
+#12. الماضي|بسيط: تصريف ثاني. مستمر: was/were + ing. تام: had/has/have + ثالث. used to / would + مجرد. بعد did/didn't مجرد.
+When she arrived, the bus had already ___.|leave,leaves,left,leaving|left|had + ثالث
+He had been ___ in Makkah for 5 years.|live,lives,lived,living|living|had been + ing
+He ___ to the cinema yesterday.|go,went,gone,going|went|yesterday
+I was ___ TV when the phone rang.|watch,watches,watched,watching|watching|was + ing
+It was raining hard when we ___ the house.|leave,leaves,leaving,left|left|ماضي بسيط
+I used to ___ late when I was a student.|get up,gets up,getting up,got up|get up|used to + مجرد
+My brother and I would ___ to the park.|go,goes,going,went|go|would + مجرد
+Where did they ___ last week?|play,plays,played,playing|play|بعد did مجرد
+They ___ play football yesterday.|don't,doesn't,didn't,haven't|didn't|yesterday
+___ he done the homework?|Has,Have,Had,Having|Has|he + done
+She hasn't ___ her room yet.|clean,cleans,cleaned,cleaning|cleaned|hasn't + ثالث
+We had ___ a movie before they came.|see,saw,seen,seeing|seen|had + ثالث
+___ they playing with a ball?|Was,Were,Do,Does|Were|they + ing
+He was ___ his lessons.|study,studies,studied,studying|studying|was + ing
+#13. السؤال والمقارنة|مع he/she/it نسأل بـ Does. للمقارنة: er + than أو more. للتفضيل: the most.
+___ she like chocolate?|Do,Does,Have,Has|Does|she
+Saudi Arabia is ___ than Bahrain.|big,bigger,biggest,biger|bigger|than
+Gold is ___ expensive than silver.|more,most,less,least|more|than
+Apple products are the ___ popular.|more,most,fewer,less|most|the = تفضيل`;
+let n=0,score=0;
+quiz.innerHTML=Q.split('\n').map(l=>{const p=l.split('|');if(l[0]=='#')return`<h2>${p[0].slice(1)}</h2><div class="box rule">${p[1]}</div>`;n++;return`<div class="box q" data-a="${p[2]}"><div class="en">${p[0]}</div><div class="opts">${p[1].split(',').map(o=>`<button>${o}</button>`).join('')}</div><div class="m" hidden>${p[3]}</div></div>`}).join('');
+tot.textContent=n;
+quiz.onclick=e=>{const b=e.target.closest('.opts button'),q=b?.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;const good=b.textContent==q.dataset.a;if(good)ok.textContent=++score;else b.className='wrong';q.querySelectorAll('.opts button').forEach(x=>{if(x.textContent==q.dataset.a)x.className='right'});q.querySelector('.m').hidden=false};
+reset.onclick=()=>{score=0;ok.textContent=0;quiz.querySelectorAll('.q').forEach(q=>{delete q.dataset.d;q.querySelector('.m').hidden=true;q.querySelectorAll('button').forEach(b=>b.className='')})};
+const E=[['Sport','Sport is important. It builds physical strength, helps hearts, and can reduce diseases. Enjoying it and managing stress are significant benefits.','الرياضة مهمة. تبني القوة البدنية وتفيد القلب وممكن تقلل الأمراض. الاستمتاع بها والتحكم بالتوتر من فوائدها المهمة.'],['About Myself','I am Abdullah, a 16-year-old student from Saudi Arabia. I like computer games and coffee. I want to be a pilot.','أنا عبدالله، طالب عمري 16 من السعودية. أحب ألعاب الكمبيوتر والقهوة. أبغى أصير طيار.']];
+s2.innerHTML='<p class="m">احفظه جملة جملة، بعدها اضغط «سمّع» وقله من راسك. الكلمة المخفية تطلع لو ضغطتها.</p>'+E.map(([t,a,b])=>`<div class="box essay"><h2 class="en">${t}</h2><p class="en">${a.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="m">${b}</p><button>سمّع</button></div>`).join('');
+let lv=new WeakMap();
+s2.onclick=e=>{const box=e.target.closest('.essay');if(!box)return;const sp=[...box.querySelectorAll('span')];if(e.target.tagName=='SPAN')e.target.style.opacity=1;else if(e.target.tagName=='BUTTON'){const k=((lv.get(box)||0)+1)%3;lv.set(box,k);sp.forEach((x,i)=>x.style.opacity=k==2||(k==1&&i%2)?.04:1);e.target.textContent=['سمّع','أصعب','أظهر الكل'][k]}};
+/* القواعد: كل سطر = متى|المعادلة|مثال (الجواب بين نجمتين) */
+const RU=`إذا شفت كلمة يستمتع أو ينصح|enjoy / advise + [verb + ing]|I enjoy *reading*.
+إذا تتذكر شي لازم تسويه|remember + to + [verb]|Remember *to call* me.
+إذا شفت أفضّل أو ربما|would rather / may + [verb]|I would rather *stay*.
+#شي يتكرر أو موعد ثابت|He / She / It + [verb + s]|The bus *leaves* at 7.
+شي يصير الحين|am / is / are + [verb + ing]|She is *sleeping* now.
+#حقيقة دايم تصير|If + [present] , [present]|If you heat ice, it *melts*.
+شي ممكن يصير بالمستقبل|If + [present] , will / may + [verb]|If I study, I *will pass*.
+#بعد الاقتراح والتوصية والأهمية (الفعل بدون أي إضافة)|suggest / important + that + he + [verb]|It is important that he *be* here.
+بعد أبغاك تسوي|want + someone + to + [verb]|I want you *to go*.
+#الجملة مثبتة: السؤال بآخرها منفي|positive , negative ?|You are Ali, *aren't you*?
+الجملة منفية: السؤال بآخرها مثبت|negative , positive ?|He can't swim, *can he*?
+#لازم|must / have to + [verb]|You *must* stop.
+ممنوع|mustn't + [verb]|You *mustn't* smoke.
+مو لازم|don't need to + [verb]|You *don't need to* pay.
+#بصراحة (تجي أول الجملة)|Frankly , ...|*Frankly*, I am tired.
+كفاية (تجي بعد الصفة)|adjective + enough|Is it big *enough*?
+#خطة مقررة|am / is / are + going to + [verb]|We are *going to travel*.
+قرار فجأة أو توقع|will + [verb]|Maybe I *will sleep*.
+#إلى شخص|to + person|Send it *to* Ali.
+لأجل شخص|for + person|This is *for* you.
+قبل صوت متحرك|an + a, e, i, o, u|*an* apple
+شي معروف أو انذكر قبل، ومع البحار|the + noun|*the* Red Sea
+#إنسان وبعده فعل|person + who + [verb]|the man *who* works
+إنسان وبعده فاعل|person + whom + subject|the man *whom* I saw
+شي مو إنسان|thing + which / that|the car *which* I bought
+#الفاعل ما سوى الفعل، الفعل وقع عليه|be + [past participle]|The door was *opened*.
+#انتهى، ومعه كلمة أمس|[past]|I *played* yesterday.
+كان مستمر وقت ما صار شي ثاني|was / were + [verb + ing]|I was *eating*.
+صار قبل شي ثاني بالماضي|had + [past participle]|He had *left*.
+عادة قديمة|used to / would + [verb]|I used to *play*.
+بعد سؤال أو نفي الماضي الفعل يرجع لأصله|did / didn't + [verb]|I didn't *go*.
+#السؤال عن هو أو هي|Does + he / she + [verb] ?|*Does* he drive?
+مقارنة بين اثنين|adjective + er / more ... than|Ali is *taller* than me.
+الأفضل بين الكل|the most + adjective|the *most* famous`.split('\n');
+let gi=-1;const G=[];RU.forEach((l,i)=>{if(i==0||l[0]=='#'){G.push([]);gi++}G[gi].push(l.replace(/^#/,'').split('|'))});
+quiz.querySelectorAll('.rule').forEach((r,i)=>{r.innerHTML=G[i].map(([w,f,x])=>`<div class="row"><div class="when">${w}</div><div class="f" dir="ltr">${f.replace(/\[(.*?)\]/g,'<mark>$1</mark>')}</div><div class="ex" dir="ltr">${x.replace(/\*(.*?)\*/,'<b>$1</b>')}</div></div>`).join('')});
+quiz.insertAdjacentHTML('afterbegin','<div class="box"><b>مفتاح الرموز</b><br><bdi>verb</bdi> = الفعل بشكله الأصلي<br><bdi>present</bdi> = مضارع<br><bdi>past</bdi> = ماضي (التصريف الثاني)<br><bdi>past participle</bdi> = التصريف الثالث</div>');
+pg.max=n;quiz.addEventListener('click',()=>pg.value=quiz.querySelectorAll('[data-d]').length);
+let only=false;miss.onclick=()=>{only=!only;quiz.querySelectorAll('.q').forEach(q=>q.hidden=only&&!q.querySelector('.wrong'));miss.textContent=only?'كل الأسئلة':'أغلاطي فقط'};
+reset.addEventListener('click',()=>{pg.value=0;only=true;miss.onclick()});
+start.onclick=()=>{const all=[...quiz.querySelectorAll('.q')].sort(()=>Math.random()-.5).slice(0,15);let c=0,d=0;exam.innerHTML='<div class="box" id="res">جاوب على الكل وتطلع درجتك</div>';all.forEach(q=>{const x=q.cloneNode(true);x.hidden=false;delete x.dataset.d;x.querySelector('.m').hidden=true;x.querySelectorAll('button').forEach(b=>b.className='');x.onclick=e=>{const b=e.target.closest('button');if(!b||x.dataset.d)return;x.dataset.d=1;d++;if(b.textContent==x.dataset.a)c++;else b.className='wrong';x.querySelectorAll('button').forEach(y=>{if(y.textContent==x.dataset.a)y.className='right'});x.querySelector('.m').hidden=false;res.textContent=d==15?`درجتك ${c} من 15`:`جاوبت ${d} من 15`};exam.append(x)});start.textContent='اختبار جديد'};
+words.querySelectorAll('.w').forEach(w=>w.insertAdjacentHTML('beforeend','<button class="k">حفظتها</button>'));
+words.addEventListener('click',e=>{if(e.target.matches('.k'))e.target.parentNode.classList.toggle('known')});
+try{const v=localStorage.getItem('mdr-th');if(v)document.documentElement.dataset.theme=v}catch(e){}
+th.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
+/* القطعة: السؤال|الخيارات|الصح|السبب */
+const P=`#True or False
+A flavorist creates only artificial flavorings.|True,False|False|القطعة تقول natural and artificial
+A good flavorist needs a strong sense of taste and smell.|True,False|True|strong sense of taste, smell, and imagination
+The first step of a flavorist's work is identifying chemicals found in nature.|True,False|True|first identifying the individual chemicals
+Manufactured flavors often last longer than natural ones.|True,False|True|often last longer
+Natural flavors usually smell better than manufactured flavors.|True,False|False|العكس: المصنعة ريحتها أحسن
+Natural flavors sometimes contain allergens.|True,False|True|allergens sometimes contained in natural flavors
+There is only one way to create a flavor.|True,False|False|there is not one single way
+Carol Militescu is a senior flavorist.|True,False|True|a senior flavorist
+#Multiple Choice
+What is the passage mainly about?|The job of a flavorist,How to cook healthy food,Food allergies in children,The history of science|The job of a flavorist|القطعة كلها عن خبير النكهات وشغله
+What does a flavorist create?|Flavorings for foods,Perfumes for stores,Medicines for allergies,Paintings of fruit|Flavorings for foods|flavorings that go into foods
+What do flavorists do after identifying the chemicals?|Recreate the flavors,Sell the chemicals,Grow new plants,Remove the smell|Recreate the flavors|Then they recreate the flavors
+Which is NOT mentioned as a benefit of manufactured flavors?|They are cheaper,They last longer,They smell better,They can avoid allergens|They are cheaper|السعر ما انذكر
+According to Militescu, different chemical combinations can make ___.|the same flavor,no flavor,only natural flavors,new allergens|the same flavor|can make the same flavor
+To be a successful flavorist, you must ___.|think outside the box,follow one recipe,avoid science,use only natural flavors|think outside the box|it is essential that you think outside the box
+The word "identical" means ___.|exactly the same,very different,very strong,not real|exactly the same|identical = متطابق
+The word "entails" is closest in meaning to ___.|involves,avoids,finishes,refuses|involves|entails = يتضمن`;
+let pn=0,ps=0;
+pq.innerHTML=P.split('\n').map(l=>{if(l[0]=='#')return`<h2 class="en">${l.slice(1)}</h2>`;const[t,o,a,w]=l.split('|');pn++;let c=o.split(',');if(a!='True'&&a!='False')c.sort(()=>Math.random()-.5);return`<div class="box q" data-a="${a}"><div class="en">${t}</div><div class="opts">${c.map(x=>`<button>${x}</button>`).join('')}</div><div class="m" hidden>${w}</div></div>`}).join('');
+ptot.textContent=pn;
+pq.onclick=e=>{const b=e.target.closest('.opts button'),q=b?.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;if(b.textContent==q.dataset.a)pok.textContent=++ps;else b.className='wrong';q.querySelectorAll('.opts button').forEach(x=>{if(x.textContent==q.dataset.a)x.className='right'});q.querySelector('.m').hidden=false};
+preset.onclick=()=>{ps=0;pok.textContent=0;pq.querySelectorAll('.q').forEach(q=>{delete q.dataset.d;q.querySelector('.m').hidden=true;q.querySelectorAll('button').forEach(b=>b.className='')})};
+tr.onclick=()=>{ar.hidden=!ar.hidden;tr.textContent=ar.hidden?'أظهر الترجمة':'أخف الترجمة'};
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t==null)return;[s0,s1,s2,s3,s4].forEach((s,i)=>s.hidden=i!=t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));scrollTo(0,0)};
+</script><style>.lk{display:none!important}.shut{opacity:.45}.gate{position:sticky;bottom:8px;z-index:3;border-color:var(--g);background:var(--bg2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.gate progress{width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:24px;z-index:20;text-align:center;background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700;border-radius:16px;padding:14px}</style>
+<script>(()=>{
+const PAGE='english',KEY='mdr-lock-'+PAGE,nav=[...document.querySelectorAll('nav button')];
+let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const units=[];let final,eng=PAGE=='english';
+if(eng){let u;[...quiz.children].forEach(e=>{if(e.tagName=='H2'){u={name:e.textContent,head:e,els:[],qs:[]};units.push(u)}else if(u){u.els.push(e);if(e.classList.contains('q'))u.qs.push(e)}});final=nav[4]}
+else{const S=[...app.children];const [idx,last]={chemistry:[[0,1,2,3,4,5,6],7],biology:[[0,1,2,3,4],6],physics:[[1,2,3],4]}[PAGE];
+idx.forEach(i=>units.push({name:nav[i].textContent,btn:nav[i],box:S[i],qs:[...S[i].querySelectorAll(':scope>.q')]}));final=nav[last]}
+const key=(u,q)=>u+'|'+q.firstElementChild.textContent+'|'+q.dataset.a;
+const good=q=>('ok'in q.dataset||'d'in q.dataset)&&!q.querySelector('.wrong');
+const left=i=>units[i].qs.filter((q,j)=>!done.has(key(i,q))).length;
+const open=i=>units.slice(0,i).every((u,j)=>!left(j));
+let toastT;const toast=m=>{document.getElementById('toast')?.remove();const d=document.createElement('div');d.id='toast';d.textContent=m;document.body.append(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3500)};
+const why=i=>{const j=units.findIndex((u,k)=>left(k));return `🔒 مقفل. خلّص «${units[j].name.replace('🔒 ','')}» كله صح أول، باقي ${left(j)}`};
+units.forEach((u,i)=>{const g=document.createElement('div');g.className='box gate';g.innerHTML='<b></b><button>أعد الغلط</button><progress></progress>';u.gate=g;
+if(eng){(u.els[u.els.length-1]).after(g);u.els.push(g)}else u.box.append(g);
+g.querySelector('button').onclick=()=>{const w=u.qs.filter(q=>q.querySelector('.wrong'));w.forEach(q=>{delete q.dataset.ok;delete q.dataset.d;q.querySelectorAll('button').forEach(b=>b.classList.remove('wrong','right'));q.querySelectorAll('.why,:scope>.m').forEach(x=>x.hidden=true)});if(w.length){w[0].hidden=false;w[0].scrollIntoView({block:'center'})}else toast('ما عندك أغلاط هنا')}});
+let was=units.map((u,i)=>open(i)),finalWas=units.every((u,i)=>!left(i));
+function paint(say){units.forEach((u,i)=>{const o=open(i),n=u.qs.length,r=n-left(i);
+u.gate.querySelector('b').textContent=r==n?'✅ خلصت هذا الجزء كامل':`صح ${r} من ${n} · باقي ${n-r} وينفتح اللي بعده`;const p=u.gate.querySelector('progress');p.max=n;p.value=r;
+if(eng){u.els.forEach(e=>e.classList.toggle('lk',!o));u.head.textContent=(o?'':'🔒 ')+u.name}else{u.btn.classList.toggle('shut',!o);u.btn.textContent=(o?'':'🔒 ')+u.name}
+if(say&&o&&!was[i])toast(`🎉 انفتح «${u.name}»`);was[i]=o});
+const all=units.every((u,i)=>!left(i));final.classList.toggle('shut',!all);if(say&&all&&!finalWas)toast('🏆 خلصت الكل، انفتح الاختبار');finalWas=all}
+nav.forEach(b=>b.addEventListener('click',e=>{const i=units.findIndex(u=>u.btn==b);if((b==final&&!finalWas)||(i>0&&!open(i))){e.stopImmediatePropagation();toast(why())}},true));
+units.forEach((u,i)=>u.qs.forEach(q=>{if(done.has(key(i,q)))[...q.querySelectorAll('.opts button')].find(b=>b.textContent==q.dataset.a)?.click()}));
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const i=units.findIndex(u=>u.qs.includes(q));if(i<0||!good(q))return;done.add(key(i,q));try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}paint(true)});
+paint(false);
+})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/math/config.js"></script>
+<script src="../js/math/db.js"></script>
+<script src="../js/exam-gate.js"></script>
+</body></html>

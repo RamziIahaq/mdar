@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحديد الفيزياء</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap"><style>
+:root{--bg:#070a12;--bg2:#0e1322;--c:rgba(18,24,40,.65);--t:#eef1f8;--m:#a7afc4;--g:#f3c64f;--ok:#123d2b;--no:#4a1c26;--l:rgba(212,175,55,.22);color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f3ee;--bg2:#e9ecf5;--c:rgba(255,255,255,.75);--t:#10162a;--m:#4c546b;--g:#8a6a0f;--ok:#d5f2df;--no:#ffdcdc;--l:rgba(138,106,15,.28);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--t);font:17px/1.85 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;background:radial-gradient(60% 45% at 90% 0,rgba(212,175,55,.2),transparent 70%),radial-gradient(50% 45% at 0 60%,rgba(70,100,200,.18),transparent 70%),linear-gradient(var(--bg),var(--bg2)) var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background:repeating-radial-gradient(ellipse 130% 80% at 50% -20%,transparent 0 109px,var(--l) 110px,transparent 111px)}
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:8px}header a{color:var(--t);text-decoration:none}
+h1{text-align:center;font-size:clamp(34px,10vw,54px);margin:18px 0 8px;line-height:1.4;color:transparent;background:linear-gradient(100deg,var(--g) 35%,#fff1bd 50%,var(--g) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:s 6s linear infinite}
+@keyframes s{from{background-position:100% 0}to{background-position:-66.6% 0}}@media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{color:var(--g);margin:28px 0 8px;font-size:21px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 0;backdrop-filter:blur(16px)}nav button{flex:1;padding-inline:4px}
+button,header a{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--g);box-shadow:0 6px 22px -8px var(--g)}
+nav .on,.go{background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700}
+.box{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 14px 40px -18px #000a}
+.en{direction:ltr;text-align:left}.m{color:var(--m);font-size:15px}
+.w{cursor:pointer}.w b{font-size:20px;color:var(--g)}.hide .w:not(.show) .d{visibility:hidden}.known{border-color:#3fbf7f}
+.rule{border-inline-start:5px solid var(--g)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:8px}.right{background:var(--ok)}.wrong{background:var(--no)}
+progress{width:100%;accent-color:#d4af37}
+.row{padding:14px 0;border-bottom:1px solid var(--l)}.row:last-child{border:0}
+.when{font-weight:700;font-size:18px}.f{margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--g);text-align:center;font-weight:700;font-size:18px;unicode-bidi:isolate}
+mark{background:#f3c64f;color:#10131f;border-radius:6px;padding:0 6px}.ex{text-align:center;color:var(--m)}.ex b{color:var(--g);text-decoration:underline}
+nav button{font-size:14px;line-height:1.4}
+</style></head><body><main>
+<header><a href="../index.html#finals">الاختبارات النهائية ←</a><button id="th">المظهر</button></header><style>nav{flex-wrap:wrap}nav button{flex:1 0 30%}summary{cursor:pointer;font-weight:700;color:var(--g)}</style><h1>تحديد الفيزياء</h1>
+<nav></nav><div id="app"></div></main>
+<script>
+/* القوانين: اسم|معادلة|الرموز|متى تستخدمه  (★ = معلّم عليه مهم في الكتاب) */
+const L=`#الباب 6 · الحرارة (الأهم من الكتاب)
+★ القانون الأول للديناميكا|ΔU = Q − W|ΔU تغير الطاقة الحرارية · Q الحرارة المضافة · W شغل يبذله الجسم · الكل بالجول|إذا ذكر حرارة وشغل. الحرارة الخارجة سالبة، والشغل المبذول على الجسم سالب
+★ التغير في الإنتروبي|ΔS = Q / T|الإنتروبي مقياس الفوضى · وحدته J/K · الحرارة بالكلفن|إذا سأل عن الفوضى. إضافة حرارة تزيده ونزعها ينقصه
+من الدرجة المئوية للكلفن|TK = TC + 273|درجة الحرارة|قبل أي حساب للإنتروبي
+تسخين بدون تغير حالة|Q = m C ΔT|C الحرارة النوعية: جليد 2060 · ماء 4180 · بخار 2020|الحرارة تتغير والحالة ثابتة. الكتلة بالكيلوجرام
+الانصهار|Q = m Hf|Hf = 3.34×10⁵ J/kg|جليد يصير ماء عند 0°C
+التبخر|Q = m Hv|Hv = 2.26×10⁶ J/kg|ماء يصير بخار عند 100°C
+كفاءة المحرك الحراري|e = W / QH × 100%|QH الحرارة الداخلة للمحرك|محرك يأخذ حرارة ويعطي شغل
+#الباب 1 · الجاذبية
+قانون كبلر الثالث|(TA / TB)² = (rA / rB)³|T الزمن الدوري · r متوسط البعد|مقارنة كوكبين أو قمرين
+الجذب العام|F = G m1 m2 / r²|G = 6.67×10⁻¹¹|قوة بين كتلتين
+سرعة القمر الصناعي|v = √(G mE / r)|r من مركز الأرض|قمر يدور
+الزمن الدوري للقمر|T = 2π √(r³ / G mE)|r من مركز الأرض|زمن دورة القمر
+#الباب 2 · الحركة الدورانية
+السرعة والتسارع الزاوي|ω = Δθ/Δt · α = Δω/Δt|θ بالراديان|دوران
+العلاقة بالخطي|d = rθ · v = rω · a = rα|r نصف القطر|تحويل بين الزاوي والخطي
+العزم|τ = F r sinθ|وحدته N·m|قوة تسبب دوران
+التسارع المركزي|ac = v² / r|اتجاهه للمركز|حركة دائرية
+#الباب 3 · الزخم
+الزخم والدفع|p = m v · FΔt = pf − pi|الدفع = التغير في الزخم|قوة خلال زمن
+حفظ الزخم|m1v1i + m2v2i = m1v1f + m2v2f|نظام مغلق ومعزول|تصادم أو انفجار
+#الباب 4 · الشغل والآلات
+الشغل والقدرة|W = F d cosθ · P = W / t|القوة العمودية شغلها صفر|قوة تحرك جسم
+الشغل والطاقة|W = ΔKE = KEf − KEi|KE = ½mv²|تغيرت السرعة
+الآلات|MA = Fr / Fe · IMA = de / dr · e = MA/IMA × 100%|Fr المقاومة · Fe المسلطة|رافعة أو بكرة
+#الباب 5 · الطاقة وحفظها
+الطاقة الحركية|KE = ½ m v²|m بالكيلو · v بالمتر لكل ثانية|جسم يتحرك
+الحركية الدورانية|KE = ½ I ω²|I عزم القصور|جسم يدور
+وضع الجاذبية|PE = m g h · ΔPE = m g Δh|g = 9.8 · h من مستوى الإسناد|جسم مرتفع
+الطاقة السكونية|E = m c²|c سرعة الضوء|طاقة الكتلة
+حفظ الطاقة الميكانيكية|KEi + PEi = KEf + PEf|بدون احتكاك|منحدر أو بندول
+الطاقة المفقودة|Elost = Ei − Ef|بسبب الاحتكاك|لما ما تكون محفوظة`;
+/* كل سؤال: السؤال|الصح|غلط|غلط... (صح/خطأ: ✓ أو ✗) */
+const A=`#المصطلحات
+الكواكب تتحرك في مدارات إهليلجية والشمس في إحدى البؤرتين|قانون كبلر الأول
+الزمن اللازم للمذنب ليكمل دورة كاملة|الزمن الدوري
+الخط من الشمس إلى الكوكب يمسح مساحات متساوية في أزمنة متساوية|قانون كبلر الثاني
+مربع نسبة الزمنين الدوريين يساوي مكعب نسبة متوسط البعدين|قانون كبلر الثالث
+الوزن الظاهري للجسم يساوي صفر|انعدام الوزن
+التأثير المحيط بجسم له كتلة|المجال الجاذبي
+مقياس ممانعة الجسم لأي قوة تؤثر فيه|كتلة القصور
+كتلة تحدد مقدار قوة الجاذبية بين جسمين|كتلة الجاذبية
+التغير في الزاوية أثناء دوران الجسم|الإزاحة الزاوية
+التغير في الزاوية مقسوماً على الزمن|السرعة الزاوية
+محصلة العزوم تساوي صفر|اتزان دوراني
+محصلة القوى تساوي صفر|اتزان انتقالي
+التغير في السرعة الزاوية مقسوماً على الزمن|التسارع الزاوي
+عدد الدورات الكاملة في الثانية الواحدة|التردد الزاوي
+المسافة العمودية من محور الدوران إلى نقطة تأثير القوة|ذراع القوة
+مقياس قدرة القوة على إحداث دوران|العزم
+نقطة في الجسم تتحرك كما يتحرك الجسم النقطي|مركز الكتلة
+قوة ظاهرية غير حقيقية كأنها تدفع الجسم للخارج|القوة الطاردة المركزية
+تسارع الحركة الدائرية واتجاهه نحو المركز|التسارع المركزي
+وحدة قياس العزم|N·m
+#اختيار من متعدد
+متوسط القوة × زمن تأثيرها|الدفع|الجذب|العزم|الارتفاع
+الدفع على الجسم يساوي التغير في زخمه|نظرية الدفع والزخم|نظرية مالوس|تأثير دوبلر|قانون سنل
+كتلة الجسم × سرعته المتجهة|الزخم|الانعكاس|الحيود|التداخل
+النظام الذي لا تؤثر فيه قوة خارجية|المعزول|المغلق|المفتوح|الضوئي
+الطاقة الناتجة من حركة الأجسام|الحركية|الجاذبية|العمودية|الشمسية
+الشغل مقسوماً على الزمن|القدرة|المقاومة|الطاقة|النظام المغلق
+قدرة الجسم على إحداث تغير في ذاته أو فيما حوله|الطاقة|القوة|العزم|الكفاءة
+قوة 20 N لمدة 4 s، التغير في الزخم|80 kg·m/s|60 kg·m/s|120 N|9 kg·m/s
+جسم ساكن 10 kg أثر عليه دفع 40 N·s، تصبح سرعته|4 m/s|400 m/s|40 m/s|لا شيء مما سبق
+جسم 10 kg سرعته 5 m/s، طاقته الحركية|125 J|25 J|40 W|12 J
+#صح أو خطأ
+اتجاه الدفع بنفس اتجاه القوة المسببة له|✓
+قانون حفظ الزخم ينطبق على النظام المغلق المعزول|✓
+زخم القذيفة يساوي ويعاكس زخم المدفع|✓
+شغل القوة العمودية على اتجاه الحركة قيمة عظمى|✗
+الآلات تغير مقدار القوة أو اتجاهها|✓
+كفاءة الآلة = الشغل الناتج ÷ الشغل المبذول|✓
+وحدة القدرة J/s وهي الواط|✓
+القوة المسلطة هي التي يؤثر بها شخص في الآلة|✓
+الفائدة الميكانيكية = المقاومة ÷ القوة|✓
+دفعا الجسمين المتصادمين متساويان ومتعاكسان|✓`;
+const B=`#الدرس 5-1 اختيار
+إذا بُذل شغل على النظام فإن طاقته|تزيد|تنقص|لا تتغير
+إذا بذل النظام شغلاً فإن طاقته|تنقص|تزيد|لا تتغير
+الطاقة الناتجة عن حركة الجسم|حركة|وضع|مرونية|سكونية
+الطاقة المختزنة الناتجة عن قوة الجاذبية|وضع|حركة|مرونية|سكونية
+الطاقة المختزنة في جسم مرن تغير شكله|مرونية|وضع جاذبية|حركة|سكونية
+الطاقة المختزنة في الكتلة بطبيعتها|سكونية|وضع|حركة|مرونية
+سيارة 1600 kg بسرعة 12.5 m/s، طاقتها الحركية|1.25×10⁵ J|1.25×10³ J|2.5×10⁵ J|2.5×10³ J
+سيارة 1525 kg طاقتها 686250 J، سرعتها|30 m/s|15 m/s|20 m/s|35 m/s
+رفع كرة 6.4 kg مسافة 2.1 m، الزيادة في طاقة الوضع|1.3×10² J|1.25×10³ J|2.5×10² J|2.5×10³ J
+كتاب وزنه 12 N رُفع من 75 cm إلى 2.15 m|16.8 J|9 J|25.8 J|31.8 J
+دراجة وراكبها 55 kg من 4 إلى 6 m/s، الشغل|550 J|11 J|28 J|55 J
+رفع 2.5 kg من 1.2 m إلى 2.6 m، التغير في الوضع|34 J|1.4 J|3.5 J|25 J
+#الدرس 5-2 اختيار
+قانون الطاقة الميكانيكية|E = KE + PE|E = KE + 2PE|E² = KE + PE
+الطاقة لا تفنى ولا تستحدث إلا بقدرة الله، نص قانون|حفظ الطاقة|حفظ الشحنة|حفظ الكتلة
+تصادم لا تتغير فيه الطاقة الحركية|المرن|عديم المرونة|فوق المرن
+تصادم تقل فيه الطاقة الحركية|عديم المرونة|المرن|فوق المرن
+كرة بندول ارتفاعها 2.5 m، أقصى سرعة|7 m/s|0.14 m/s|49 m/s|98 m/s
+كرة طاقة وضعها 100 J على 10 m، حركتها عند 5 m|50 J|200 J|100 J|25 J
+كرة من السكون وصلت الأسفل بسرعة 14 m/s، الارتفاع|10 m|7 m|14 m|20 m
+كرة ارتدت وطاقتها نصف السابقة، سرعتها|(√2/2) v1|½ v1|√2 v1|2 v1
+#صح أو خطأ
+الطاقة الحركية تتناسب طردياً مع الكتلة|✓
+الطاقة الحركية تتناسب عكسياً مع مربع السرعة|✗
+الحركية الدورانية تعتمد على السرعة الزاوية|✓
+وضع الجاذبية طاقة مختزنة ميكانيكياً|✓
+وضع الجاذبية تعتمد على الوزن والبعد عن مستوى الإسناد|✓
+مجموع الطاقة في النظام المغلق المعزول متغير|✗
+أثناء السقوط تتحول طاقة الحركة إلى وضع|✗
+في التصادم فوق المرن تزداد طاقة الحركة|✓
+حركة البندول تبرهن على حفظ الطاقة|✓
+#المصطلحات
+طاقة ناتجة عن الحركة الخطية|الطاقة الحركية الخطية
+طاقة ناتجة عن الحركة الدورانية|الطاقة الحركية الدورانية
+طاقة مختزنة بسبب الجاذبية بين الأرض والجسم|طاقة وضع الجاذبية
+المستوى الذي تكون طاقة الوضع عنده صفراً|مستوى الإسناد
+طاقة مختزنة في جسم مطاطي تغير شكله|طاقة الوضع المرونية
+طاقة الكتلة بطبيعتها|الطاقة السكونية
+مجموع طاقة الحركة ووضع الجاذبية|الطاقة الميكانيكية
+تصادم تزداد فيه الطاقة الحركية|تصادم فوق المرن
+تصادم لا تتغير فيه الطاقة الحركية|تصادم مرن
+تصادم تقل فيه الطاقة الحركية|تصادم عديم المرونة`;
+/* المقالي: السؤال|خطوة|خطوة... */
+const P=`أكمل: علامَ تعتمد الطاقة الحركية، ووضع الجاذبية، والدورانية؟|الحركية: الكتلة ومربع السرعة|الوضع: الوزن والارتفاع عن مستوى الإسناد|الدورانية: عزم القصور والسرعة الزاوية
+متزلج 52 kg بسرعة 2.5 m/s توقف خلال 24 m. ما شغل الاحتكاك؟|W = 0 − ½ m v²|W = −½ × 52 × 2.5²|W = −162.5 J (السالب لأنه يسحب طاقة)
+سيارة 875 kg زادت من 22 إلى 44 m/s. احسب طاقة الحركة والشغل|KEi = ½×875×22² = 211750 J|KEf = ½×875×44² = 847000 J|W = KEf − KEi = 635250 J
+كتاب 2.2 kg من طاولة 0.8 m إلى رف 2.1 m. طاقة وضعه بالنسبة للطاولة؟|h = 2.1 − 0.8 = 1.3 m|PE = 2.2 × 9.8 × 1.3|PE = 28 J
+دراج كتلته مع الدراجة 85 kg بسرعة 8.5 m/s صعد تلاً. احسب طاقته والارتفاع|الإسناد: أسفل التل|KE = ½×85×8.5² = 3071 J|h = KE ÷ (mg) = 3.7 m
+متزلج من تل 45 m بميل 30° ثم صعد تلاً 40 m. السرعة بالقاع وأعلى التل الثاني؟ وهل للزاوية تأثير؟|القاع: v = √(2×9.8×45) = 29.7 m/s|أعلى الثاني: v = √(2×9.8×5) = 9.9 m/s|الزاوية ما تأثر، المهم الارتفاع
+رصاصة 8 g استقرت في خشبة 9 kg وتحركا بسرعة 10 m/s. سرعة الرصاصة؟|m v = (m + M) vf|0.008 v = 9.008 × 10|v = 11260 m/s (رقم المسألة غير واقعي لكنه ناتج الحساب)
+طفل 36 kg انزلق من 2.5 m ووصل بسرعة 3 m/s. الطاقة المفقودة؟|Ei = 36×9.8×2.5 = 882 J|Ef = ½×36×3² = 162 J|المفقودة = 882 − 162 = 720 J`;
+const $=(s,r=document)=>r.querySelector(s),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function quiz(src){let h='',terms=[];src.split('\n#').forEach((g,gi)=>{const [t,...r]=g.replace(/^#/,'').split('\n');const all=r.map(l=>l.split('|')[1]);h+=`<h2>${t}</h2>`;r.forEach(l=>{const [q,...o]=l.split('|');let opts=o;if(t=='المصطلحات')opts=[o[0],...mix([...new Set(all)].filter(x=>x!=o[0])).slice(0,3)];const tf=o[0]=='✓'||o[0]=='✗';h+=`<div class="box q" data-a="${o[0]}"><div>${q}</div><div class="opts">${(tf?['✓','✗']:mix(opts)).map(x=>`<button><bdi>${x}</bdi></button>`).join('')}</div></div>`})});return h}
+/* الشرح: كل سطر = عنوان|شرح ، و # تبدأ باب */
+const T=`#الباب 1: الجاذبية
+قانون كبلر الأول|الكواكب تدور في مدار إهليلجي (بيضاوي) والشمس في إحدى بؤرتيه.
+قانون كبلر الثاني|الخط بين الشمس والكوكب يمسح مساحات متساوية في أزمنة متساوية. يعني الكوكب أسرع وهو قريب من الشمس.
+قانون كبلر الثالث|كل ما بعد الكوكب عن الشمس طال زمنه الدوري.
+الجذب العام|أي جسمين بينهم قوة جذب. تزيد بزيادة الكتلة وتقل بزيادة البعد.
+المجال الجاذبي|التأثير المحيط بأي جسم له كتلة.
+نوعين من الكتلة|كتلة القصور: ممانعة الجسم للقوة. كتلة الجاذبية: تحدد قوة الجذب.
+انعدام الوزن|الوزن الظاهري صفر، مثل رواد الفضاء وهم يسقطون سقوط حر.
+#الباب 2: الحركة الدورانية
+الزاوي|الإزاحة الزاوية تغير الزاوية، وقسمتها على الزمن سرعة زاوية، وتغير السرعة على الزمن تسارع زاوي.
+العزم|القوة اللي تدوّر. يكبر كل ما بعدت عن محور الدوران، عشان كذا مقبض الباب بعيد عن المفصلات.
+الاتزان|محصلة القوى صفر: اتزان انتقالي. محصلة العزوم صفر: اتزان دوراني.
+الدائرة|التسارع المركزي للداخل. القوة الطاردة المركزية وهمية.
+#الباب 3: الزخم
+الزخم|كتلة × سرعة. شاحنة سريعة زخمها كبير وصعب توقفها.
+الدفع|قوة × زمن، ويساوي التغير في الزخم. الوسادة الهوائية تطول الزمن فتقل القوة.
+حفظ الزخم|في النظام المغلق المعزول الزخم قبل = الزخم بعد.
+#الباب 4: الشغل والآلات
+الشغل|قوة تحرك الجسم باتجاهها. القوة العمودية على الحركة شغلها صفر.
+القدرة|سرعة بذل الشغل، ووحدتها الواط.
+الآلات|تغير مقدار القوة أو اتجاهها. ما في آلة حقيقية كفاءتها 100%.
+#الباب 5: الطاقة وحفظها
+الحركية|طاقة الحركة. إذا تضاعفت السرعة صارت الطاقة 4 أضعاف.
+الوضع|طاقة مخزنة بسبب الارتفاع (جاذبية) أو تغير الشكل (مرونية).
+حفظ الطاقة|الطاقة ما تفنى ولا تستحدث إلا بقدرة الله، بس تتحول. أثناء السقوط: الوضع يتحول لحركة.
+التصادمات|مرن: الحركية ثابتة. عديم المرونة: تقل. فوق المرن: تزيد.`;
+const six=`<h2>الباب 6: الديناميكا الحرارية</h2><div class="box">المطلوب حفظه هنا <b>قانونين بس</b>، ويجون <b>مقالي</b>.</div>
+<div class="box rule"><div class="when">★ 1) القانون الأول في الديناميكا الحرارية</div><p>التغير في الطاقة الحرارية لجسم يساوي كمية الحرارة المضافة إليه مطروحاً منها الشغل الذي يبذله.</p><div class="f" dir="ltr">ΔU = Q − W</div><p><bdi>ΔU</bdi> تغير الطاقة الحرارية<br><bdi>Q</bdi> الحرارة المضافة<br><bdi>W</bdi> الشغل الذي يبذله الجسم<br>وكلها بوحدة الجول.</p><p>هو صورة من <b>قانون حفظ الطاقة</b>. مثاله: منفاخ الدراجة يسخن لما تضغطه.</p><p class="m">انتبه: الحرارة الخارجة من الجسم سالبة، والشغل المبذول عليه سالب.</p></div>
+<div class="box rule"><div class="when">★ 2) التغير في الإنتروبي</div><p>الإنتروبي: قياس لعدم الانتظام (الفوضى) في النظام.</p><p>التغير فيه يساوي كمية الحرارة المضافة إلى الجسم مقسومة على درجة حرارته بالكلفن.</p><div class="f" dir="ltr">ΔS = Q / T</div><p>وحدته <bdi>J/K</bdi>. ومن المئوي للكلفن نجمع 273.</p><p>إضافة حرارة: يزيد. نزع حرارة: ينقص. شغل بدون تغير حرارة ومع إهمال الاحتكاك: لا يتغير.</p></div>`;
+const six_q=`اكتب نص القانون الأول ومعادلته|التغير في الطاقة الحرارية = الحرارة المضافة − الشغل الذي يبذله الجسم|ΔU = Q − W
+عرّف الإنتروبي واكتب معادلة تغيره ووحدته|قياس لعدم الانتظام (الفوضى) في النظام|ΔS = Q / T|الوحدة J/K
+مثال: غاز امتص 500 J وبذل شغلاً 200 J. احسب ΔU|ΔU = Q − W|ΔU = 500 − 200|ΔU = 300 J
+مثال: أضيفت 600 J لجسم حرارته 27°C. احسب ΔS|T = 27 + 273 = 300 K|ΔS = 600 ÷ 300|ΔS = 2 J/K
+تحفيز الكتاب: أيهم إنتروبيه يزيد أكثر، تسخين 1 kg ماء من 273 K أو من 353 K درجة وحدة؟|نفس الحرارة، بس القسمة على T أقل تعطي تغير أكبر|من 273 K: حوالي 15 J/K ، ومن 353 K: حوالي 12 J/K
+تحفيز الكتاب: صهر 1 kg جليد، وتسخين 1 kg رصاص درجة وحدة عند 273 K|الصهر: 334000 ÷ 273 ≈ 1223 J/K (كبير جداً)|الرصاص: 130 ÷ 273 ≈ 0.5 J/K (صغير لأن حرارته النوعية قليلة)`;
+const steps=src=>src.split('\n').map(l=>{const [q,...s]=l.split('|');return`<div class="box es"><div class="when">${q}</div>${s.map(x=>`<div class="st" hidden><bdi>${x}</bdi></div>`).join('')}<button class="nx">أظهر الحل خطوة خطوة</button></div>`}).join('');
+const lesson={},law={};let k=0;
+T.split('\n').forEach(l=>{if(l[0]=='#'){k++;lesson[k]=`<h2>${l.slice(1)}</h2>`}else{const [n,d]=l.split('|');lesson[k]+=`<div class="box"><div class="when">${n}</div>${d}</div>`}});
+L.split('\n').forEach(l=>{if(l[0]=='#'){k=+l.match(/\d/)[0];law[k]=''}else if(k<6){const [n,f,s]=l.split('|');law[k]+=`<div class="row"><div class="when">${n}</div><div class="f" dir="ltr">${f}</div><div class="m">${s}</div></div>`}});
+const box=document.createElement('div');box.innerHTML=quiz(A)+quiz(B);const qs={1:[],2:[],3:[],4:[],5:[]};let g='',i=0;
+[...box.children].forEach((e,j)=>{if(e.tagName=='H2'){g=e.textContent;i=0;return}const five=j>[...box.children].findIndex(x=>x.textContent.startsWith('الدرس'))-1;let c=5;if(!five){c=g=='المصطلحات'?(i<8?1:2):g.startsWith('اختيار')?([0,1,2,3,7,8].includes(i)?3:4):([0,1,2,9].includes(i)?3:4);i++}qs[c].push(e.outerHTML)});
+const score='<div class="box sc">صح: <b>0</b> من <span></span></div>';
+const sh=(h,src)=>`<h2>${h}</h2>`+score+quiz(src);
+const cut=A.indexOf('\n#اختيار');
+const tabs=[['الباب 6 ★',six+'<h2>تدرب على المقالي</h2>'+steps(six_q)],
+['الباب 5',lesson[5]+`<details class="box"><summary>قوانين الباب (للمسائل)</summary>${law[5]}</details><h2>أسئلة الباب</h2>`+score+qs[5].join('')+'<h2>المقالي</h2>'+steps(P)],
+['اختبار الفترة 1',sh('اختبار الفترة الأولى',A.slice(0,cut))],
+['اختبار الفترة 2',sh('اختبار الفترة الثانية',A.slice(cut+1))],
+['اختبار شامل','<div class="box sc">15 سؤال عشوائي: <b>0</b> من <span></span></div><button class="go" id="new">أسئلة جديدة</button><div id="ex"></div>']];
+tabs.forEach(([n,h])=>{$('nav').insertAdjacentHTML('beforeend',`<button>${n}</button>`);app.insertAdjacentHTML('beforeend',`<section>${h}</section>`)});
+const S=[...app.children],N=[...$('nav').children];
+const show=i=>{S.forEach((s,j)=>s.hidden=i!=j);N.forEach((b,j)=>b.classList.toggle('on',i==j));scrollTo(0,0)};
+const count=s=>{const sc=$('.sc',s);if(sc){$('b',sc).textContent=s.querySelectorAll('.q[data-ok="1"]').length;$('span',sc).textContent=s.querySelectorAll('.q').length}};
+N.forEach((b,i)=>b.onclick=()=>show(i));
+function exam(){const pool=mix(S.slice(1,4).flatMap(x=>[...x.querySelectorAll('.q')])).slice(0,15);ex.innerHTML='';pool.forEach(q=>{const c=q.cloneNode(true);delete c.dataset.ok;c.querySelectorAll('button').forEach(b=>b.className='');ex.append(c)});count(S[4])}
+app.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id=='new')return exam();if(b.className=='nx'){const n=b.parentNode.querySelector('.st[hidden]');if(n)n.hidden=false;if(!b.parentNode.querySelector('.st[hidden]'))b.hidden=true;return}const q=b.closest('.q');if(!q||q.dataset.ok)return;const good=b.textContent==q.dataset.a;q.dataset.ok=good?1:0;if(!good)b.className='wrong';q.querySelectorAll('button').forEach(x=>{if(x.textContent==q.dataset.a)x.className='right'});count(b.closest('section'))};
+S.forEach(count);exam();show(0);
+try{const v=localStorage.getItem('mdr-th');if(v)document.documentElement.dataset.theme=v}catch(e){}
+th.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
+</script><style>.lk{display:none!important}.shut{opacity:.45}.gate{position:sticky;bottom:8px;z-index:3;border-color:var(--g);background:var(--bg2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.gate progress{width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:24px;z-index:20;text-align:center;background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700;border-radius:16px;padding:14px}</style>
+<script>(()=>{
+const PAGE='physics',KEY='mdr-lock-'+PAGE,nav=[...document.querySelectorAll('nav button')];
+let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const units=[];let final,eng=PAGE=='english';
+if(eng){let u;[...quiz.children].forEach(e=>{if(e.tagName=='H2'){u={name:e.textContent,head:e,els:[],qs:[]};units.push(u)}else if(u){u.els.push(e);if(e.classList.contains('q'))u.qs.push(e)}});final=nav[3]}
+else{const S=[...app.children];const [idx,last]={chemistry:[[0,1,2,3,4,5,6],7],biology:[[0,1,2,3,4],6],physics:[[1,2,3],4]}[PAGE];
+idx.forEach(i=>units.push({name:nav[i].textContent,btn:nav[i],box:S[i],qs:[...S[i].querySelectorAll(':scope>.q')]}));final=nav[last]}
+const key=(u,q)=>u+'|'+q.firstElementChild.textContent+'|'+q.dataset.a;
+const good=q=>('ok'in q.dataset||'d'in q.dataset)&&!q.querySelector('.wrong');
+const left=i=>units[i].qs.filter((q,j)=>!done.has(key(i,q))).length;
+const open=i=>units.slice(0,i).every((u,j)=>!left(j));
+let toastT;const toast=m=>{document.getElementById('toast')?.remove();const d=document.createElement('div');d.id='toast';d.textContent=m;document.body.append(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3500)};
+const why=i=>{const j=units.findIndex((u,k)=>left(k));return `🔒 مقفل. خلّص «${units[j].name.replace('🔒 ','')}» كله صح أول، باقي ${left(j)}`};
+units.forEach((u,i)=>{const g=document.createElement('div');g.className='box gate';g.innerHTML='<b></b><button>أعد الغلط</button><progress></progress>';u.gate=g;
+if(eng){(u.els[u.els.length-1]).after(g);u.els.push(g)}else u.box.append(g);
+g.querySelector('button').onclick=()=>{const w=u.qs.filter(q=>q.querySelector('.wrong'));w.forEach(q=>{delete q.dataset.ok;delete q.dataset.d;q.querySelectorAll('button').forEach(b=>b.classList.remove('wrong','right'));q.querySelectorAll('.why,:scope>.m').forEach(x=>x.hidden=true)});if(w.length){w[0].hidden=false;w[0].scrollIntoView({block:'center'})}else toast('ما عندك أغلاط هنا')}});
+let was=units.map((u,i)=>open(i)),finalWas=units.every((u,i)=>!left(i));
+function paint(say){units.forEach((u,i)=>{const o=open(i),n=u.qs.length,r=n-left(i);
+u.gate.querySelector('b').textContent=r==n?'✅ خلصت هذا الجزء كامل':`صح ${r} من ${n} · باقي ${n-r} وينفتح اللي بعده`;const p=u.gate.querySelector('progress');p.max=n;p.value=r;
+if(eng){u.els.forEach(e=>e.classList.toggle('lk',!o));u.head.textContent=(o?'':'🔒 ')+u.name}else{u.btn.classList.toggle('shut',!o);u.btn.textContent=(o?'':'🔒 ')+u.name}
+if(say&&o&&!was[i])toast(`🎉 انفتح «${u.name}»`);was[i]=o});
+const all=units.every((u,i)=>!left(i));final.classList.toggle('shut',!all);if(say&&all&&!finalWas)toast('🏆 خلصت الكل، انفتح الاختبار');finalWas=all}
+nav.forEach(b=>b.addEventListener('click',e=>{const i=units.findIndex(u=>u.btn==b);if((b==final&&!finalWas)||(i>0&&!open(i))){e.stopImmediatePropagation();toast(why())}},true));
+units.forEach((u,i)=>u.qs.forEach(q=>{if(done.has(key(i,q)))[...q.querySelectorAll('.opts button')].find(b=>b.textContent==q.dataset.a)?.click()}));
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const i=units.findIndex(u=>u.qs.includes(q));if(i<0||!good(q))return;done.add(key(i,q));try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}paint(true)});
+paint(false);
+})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/math/config.js"></script>
+<script src="../js/math/db.js"></script>
+<script src="../js/exam-gate.js"></script>
+</body></html>
