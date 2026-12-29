@@ -272,8 +272,9 @@ if(!seg.length||seg[0]=='course'){exitPractice();render();return true}
 enterPractice();return false};
 $('#px-back').onclick=()=>{exitPractice();render()};
 function render(){const r=route();head(r);let h;
-$('#finals').hidden=r.g!='g2';
-if(location.hash=='#finals')h=window.finalsView();else if(r.s)h=r.l?lvBox+lessonView(r):listView(r);
+$('#finals').hidden=r.g!='g2'&&r.g!='g3';$('#finals').dataset.h=r.g=='g3'?'finals3':'finals';
+$('#finals').textContent='الاختبارات النهائية';
+if(location.hash=='#finals')h=window.finalsView();else if(location.hash=='#finals3')h=window.finals3View();else if(r.s)h=r.l?lvBox+lessonView(r):listView(r);
 else if(r.t)h=`<div class="ttl"><h2>اختر المادة</h2><p>${nm(G,r.g)} — ${nm(T,r.t)}</p></div><div class="grid">`+subs(r.g,r.t).map(k=>choice([r.g,r.t,k].join('-'),k,S[k].w,bk({g:r.g,t:r.t,s:k}).n,k)).join('')+'</div>';
 else if(r.g)h=`<div class="ttl"><h2>اختر الفصل الدراسي</h2><p>${nm(G,r.g)}</p></div><div class="grid">`+T.map(([i,n])=>choice(r.g+'-'+i,'home',n,subs(r.g,i).map(k=>S[k].n).join('، '))).join('')+'</div>';
 else h=homeScene()+'<section class="hero"><h1>مدار العلوم</h1><p>أربع مواد علمية في ثلاث مراحل، ومسار واحد واضح من الكتاب المدرسي إلى إتقان الدرس.</p></section><div class="grid">'+G.map(([i,n],k)=>choice(i,['phys','scope','planet'][k],['المرحلة الأولى','المرحلة الثانية','المرحلة الثالثة'][k],n+(i=='g3'?': الرياضيات والكيمياء والفيزياء':': الرياضيات والكيمياء والفيزياء والأحياء')+'<br><span class="badge">العالم '+(k+1)+'</span> <span class="badge">متاح</span>')).join('')+'</div>';

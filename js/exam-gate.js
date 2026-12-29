@@ -7,7 +7,7 @@
   if (!DB.user()) {
     if (S.get(OWNER)) { KEYS.forEach(k => S.del(k)); S.del(OWNER); return location.reload(); }   // خرج من حسابه
     const tick = () => {
-      if (limit && (S.get(GUEST) || 0) >= limit) return location.replace('../index.html?back=' + PAGE + '#finals');
+      if (limit && (S.get(GUEST) || 0) >= limit) return location.replace('../index.html?back=' + PAGE + (PAGE.endsWith('3')?'#finals3':'#finals'));
       if (!document.hidden) S.set(GUEST, (S.get(GUEST) || 0) + 1000);
     };
     if (limit && (S.get(GUEST) || 0) >= limit) return tick();

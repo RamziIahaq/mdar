@@ -1,0 +1,30 @@
+#kh{max-width:720px;margin:auto;padding:16px 14px 90px;line-height:1.9}
+#kh[hidden],#kh [hidden]{display:none!important}
+/* كل معادلة في صندوق مستقل */
+#kh .katex{display:block;direction:ltr;text-align:center;width:fit-content;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:14px auto;padding:8px 18px;border-radius:12px;background:#7d8fd622}
+#kh .opts button .katex{margin:0 auto;background:none;padding:2px}
+#kh button{cursor:pointer}
+#kh .kbtn{font:inherit;color:inherit;background:transparent;border:1px solid var(--l);border-radius:12px;padding:10px 16px}
+#kh .kmain{display:block;width:100%;margin-top:16px;background:#f3c64f;border-color:#f3c64f;color:#1c1500;font-weight:700}
+#kh .path{position:relative;display:grid;gap:10px}
+#kh .node{display:flex;gap:14px;align-items:center;width:100%;text-align:start}
+#kh .node i{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #f3c64f;display:grid;place-items:center;font-style:normal}
+#kh .node.done i{background:#43d19e;border-color:#43d19e;color:#052018}#kh .node:disabled{opacity:.4;cursor:default}
+#kh .tabs{display:flex;gap:8px;margin:12px 0}#kh .tabs button{flex:1}#kh [aria-current]{border-color:#f3c64f}
+#kh .opts{display:grid;gap:10px}#kh .opts button{width:100%}#kh .opts button.ok{border-color:#43d19e;background:#43d19e33}#kh .opts button.no{border-color:#ff7a8b;background:#ff7a8b33}
+#kh .kbar{position:relative;height:12px;background:var(--l);border-radius:9px}#kh .kbar i{display:block;height:100%;background:#43d19e;border-radius:9px;transition:width .4s}
+#kh .kbar b{position:absolute;right:85%;top:-4px;width:3px;height:20px;background:#f3c64f}
+#kh .panel{border:1px solid #f3c64f;border-radius:14px;padding:6px 14px 14px;margin-top:14px}
+#kh svg{max-width:100%}
+
+#kh svg.plot{ max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+#kh .fig svg.plot{ width: min(100%, 340px); }
+#kh table.vtable{ margin: 0 auto; border-collapse: collapse; direction: ltr; font-size: 17px; }
+#kh table.vtable th,#kh table.vtable td{ border: 1px solid #d6d2c8; padding: 6px 14px; text-align: center; }
+#kh table.vtable th{ background: #f1efe8; }
+:root[data-theme=dark] #kh table.vtable th{ background:#1a2744; }
+:root[data-theme=dark] #kh table.vtable th,#kh table.vtable td{ border-color:#2a3d63; }
+:root:not([data-theme=light]) #kh table.vtable th{ background:#1a2744; }
+:root:not([data-theme=light]) #kh table.vtable th,#kh table.vtable td{ border-color:#2a3d63; }
+#kh .eq{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;width:fit-content;max-width:100%;overflow-x:auto;margin:14px auto;padding:8px 18px;border-radius:12px;background:#7d8fd622}
+#kh .opts .eq{margin:0 auto;padding:2px;background:none}

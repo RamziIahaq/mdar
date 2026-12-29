@@ -28,7 +28,13 @@ nav button{font-size:14px;line-height:1.4}
 
 </style><link rel="stylesheet" href="../vendor/katex/katex.min.css"><style>
 .katex{direction:ltr;unicode-bidi:isolate}.set{border:1px solid var(--l);border-radius:14px;padding:8px;margin:6px 0;text-align:center}
-.lit{border-color:var(--g);background:rgba(212,175,55,.18)}input{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:12px;padding:7px;width:140px;direction:ltr}
+.lit{border-color:var(--g);background:rgba(212,175,55,.18)}
+.ns{box-sizing:border-box;min-width:0;border:2px solid var(--c1);border-radius:14px;padding:10px;text-align:center;cursor:pointer;line-height:1.5;transition:background-color .2s,box-shadow .2s;--c1:#8b93ad}
+.ns>b{display:block;margin-bottom:10px}.ns>b:last-child{margin-bottom:0}
+.ns[data-s=Q]{--c1:#4f8cff}.ns[data-s=Z]{--c1:#1fb89a}.ns[data-s=W]{--c1:#c99a1c}.ns[data-s=N]{--c1:#e0607e}.ns[data-s=I]{--c1:#9a6bff}
+.ns-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:10px}
+.ns.hov,.ns.lit{background:color-mix(in srgb,var(--c1) 22%,transparent);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c1) 55%,transparent)}
+.ns:focus-visible{outline:2px solid var(--c1);outline-offset:-6px}input{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:12px;padding:7px;width:140px;direction:ltr}
 summary{cursor:pointer;font-weight:700;color:var(--g)}table{width:100%;border-collapse:collapse;text-align:center}td{border:1px solid var(--l)}
 .gr{display:block;width:100%;max-width:360px;margin:8px auto;direction:ltr}.gr text{fill:var(--t);font-size:11px;text-anchor:middle}.opts button{border-radius:14px}
 </style></head><body><main>
@@ -36,13 +42,7 @@ summary{cursor:pointer;font-weight:700;color:var(--g)}table{width:100%;border-co
 <h1>تحديد الرياضيات</h1>
 <details class="box"><summary>مسار التعلم (26 درساً)</summary><div id="path"></div></details>
 <div class="box"><b id="pts"></b><progress id="bar"></progress></div>
-<h2>الدرس 1-1 · خصائص الأعداد الحقيقية</h2>
-<div class="box rule"><b>الفكرة الأساسية</b><p>كل مجموعة أعداد داخل مجموعة أكبر منها. اضغط عدداً وشوف أين يقع.</p>
-<div class="opts" id="chips"></div>
-<div class="set" data-s="R">الحقيقية R
-<div class="set" data-s="Q">النسبية Q (تُكتب كسراً)<div class="set" data-s="Z">الصحيحة Z<div class="set" data-s="W">الكلية W<div class="set" data-s="N">الطبيعية N</div></div></div></div>
-<div class="set" data-s="I">غير النسبية I (مثل $\sqrt{2}$ و $\pi$)</div></div>
-<p>النظير الجمعي: $a+(-a)=0$<br>النظير الضربي: $a\cdot\frac{1}{a}=1,\ a\ne0$<br>التوزيع: $a(b+c)=ab+ac$</p></div>
+<div id="l11"></div>
 <div id="app"></div></main>
 <script src="../vendor/katex/katex.min.js"></script><script src="../vendor/katex/auto-render.min.js"></script>
 <script>
@@ -107,10 +107,10 @@ if(o.s)h+=`<polygon fill="var(--g)" fill-opacity=".25" points="${o.s.map(([x,y])
 [['p','var(--g)'],['h','var(--bg)']].forEach(([k,f])=>(o[k]||[]).forEach(([x,y])=>h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${f}" stroke="var(--g)" stroke-width="2"/>`));
 return `<svg class="gr" data-v="${a},${d},${u}" viewBox="-12 -12 ${X(b)+24} ${Y(c)+24}" role="img" aria-label="المستوى الإحداثي">${h}</svg><div class="m en"></div>`}
 function arrows(){const L=[-3,-2,-1,0,8],R=[0,2,4,6],to=[0,1,3,2,3];return `<svg class="gr" viewBox="0 0 220 200" role="img" aria-label="مخطط سهمي"><ellipse cx="50" cy="100" rx="35" ry="92" fill="none" stroke="var(--t)"/><ellipse cx="170" cy="100" rx="35" ry="92" fill="none" stroke="var(--t)"/><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--g)"/></marker>${L.map((v,i)=>`<text x="50" y="${44+i*30}">${v}</text><line x1="64" y1="${40+i*30}" x2="156" y2="${50+to[i]*34}" stroke="var(--g)" marker-end="url(#ah)"/>`).join('')}${R.map((v,i)=>`<text x="170" y="${54+i*34}">${v}</text>`).join('')}</svg>`}
-const C={5:['1-2 · العلاقات والدوال','الدالة علاقة يرتبط فيها كل عنصر من المجال ($x$) بعنصر واحد فقط من المدى ($y$). بيانياً: أي خط رأسي لا يقطعها أكثر من مرة.'],11:['1-3 · دوال خاصة','المتعددة التعريف لها قاعدة لكل فترة. الدائرة المغلقة تشمل الطرف والمفتوحة لا. الدرجية $[\\![x]\\!]$ أكبر عدد صحيح لا يزيد على $x$، ورسم $|x|$ على شكل V.']};
-C[16]=['1-4 · تمثيل المتباينات','ارسم الحد أولاً: متصل مع $\\le,\\ge$ ومتقطع مع $\\lt,\\gt$. ثم اختبر نقطة لتعرف جهة التظليل.'];
-C[21]=['1-5 · أنظمة المتباينات','الحل هو تقاطع المناطق المظللة، وإن لم تتقاطع فلا حل.'];
-C[28]=['1-6 · البرمجة الخطية','أكبر وأصغر قيمة للدالة تكون عند رؤوس منطقة الحل. المنطقة غير المحدودة قد تفقد إحداهما.'];
+const C={9:['1-2 · العلاقات والدوال','الدالة علاقة يرتبط فيها كل عنصر من المجال ($x$) بعنصر واحد فقط من المدى ($y$). بيانياً: أي خط رأسي لا يقطعها أكثر من مرة.'],15:['1-3 · دوال خاصة','المتعددة التعريف لها قاعدة لكل فترة. الدائرة المغلقة تشمل الطرف والمفتوحة لا. الدرجية $[\\![x]\\!]$ أكبر عدد صحيح لا يزيد على $x$، ورسم $|x|$ على شكل V.']};
+C[20]=['1-4 · تمثيل المتباينات','ارسم الحد أولاً: متصل مع $\\le,\\ge$ ومتقطع مع $\\lt,\\gt$. ثم اختبر نقطة لتعرف جهة التظليل.'];
+C[25]=['1-5 · أنظمة المتباينات','الحل هو تقاطع المناطق المظللة، وإن لم تتقاطع فلا حل.'];
+C[32]=['1-6 · البرمجة الخطية','أكبر وأصغر قيمة للدالة تكون عند رؤوس منطقة الحل. المنطقة غير المحدودة قد تفقد إحداهما.'];
 const m=(x,t='b')=>`\\begin{${t}matrix}${x.split(';').map(r=>r.split(' ').join('&')).join('\\\\')}\\end{${t}matrix}`,I=x=>'$'+m(x)+'$';
 const T=(t,c,a,ar,b,br,h,x)=>M(t,c,[[a,ar],[b,br]],h.split('|'),x);
 const tb=r=>'<table>'+r.split(';').map(a=>'<tr><td>'+a.split(',').join('</td><td>')+'</td></tr>').join('')+'</table>';
@@ -313,25 +313,26 @@ C[170]=['4-5 · العبارات الجذرية','أخرج القوى الكام
 C[181]=['4-6 · الأسس النسبية','$a^{\\frac mn}=\\sqrt[n]{a^m}$'];
 C[191]=['4-7 · المعادلات والمتباينات الجذرية','اعزل الجذر، ثم ارفع للقوة، ثم تحقق من الحل.'];
 document.addEventListener('click',e=>{const v=e.target.closest('svg[data-v]');if(!v)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse()),[a,d,u]=v.dataset.v.split(',').map(Number);v.nextElementSibling.textContent=`(${Math.round(p.x/u+a)} , ${Math.round(d-p.y/u)})`});
+</script><script src="math-1-1.js"></script><script>
 let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem('mdr-lock-math')||'[]'))}catch(e){}
-const math=n=>renderMathInElement(n,{delimiters:[{left:'$',right:'$',display:false}]});
+const math=n=>{renderMathInElement(n,{delimiters:[{left:'$',right:'$',display:false}]}),n.querySelectorAll('.katex').forEach(k=>k.dir='ltr')};
 function paint(){const n=Q.filter((q,i)=>done.has('q'+i)).length;pts.textContent=`نقاط الإتقان ${n*10} · ${n} من ${Q.length}`+(n==Q.length?' 🏆 أتقنت الدروس المتاحة':'');bar.max=Q.length;bar.value=n}
-Q.forEach((q,i)=>{const b=el('div','box q',`<div>${q.t}</div>`+(q.g?q.g():'')),o=el('div','opts'),m=el('p','m'),hs=el('div',''),why=el('div','rule box',q.w+(q.a?q.a():'')),hb=el('button','','أحتاج تلميحاً');let k=0;
+Q.forEach((q,i)=>{const b=el('div','box q',`<div>${q.t}</div>`+(q.g?q.g():'')),o=el('div','opts'),m=el('p','m'),hs=el('div',''),why=el('div','rule box',q.w+(q.a?q.a():'')+(!q.now&&q.o?'<p><b>لماذا الخيارات الأخرى خاطئة؟</b></p>'+q.o.slice(1).map(([x,r])=>`<p>✗ ${x}: ${r}</p>`).join(''):'')),hb=el('button','','أحتاج تلميحاً');let k=0;
 why.hidden=true;m.setAttribute('aria-live','polite');
 const answer=(ok,msg,btn)=>{if(btn)btn.className=ok?'right':'wrong';m.textContent=ok?'أحسنت! +10 نقاط إتقان':msg+' جرّب التلميحات.';math(m);why.hidden=false;if(ok){done.add('q'+i);try{localStorage.setItem('mdr-lock-math',JSON.stringify([...done]))}catch(e){}paint()}};
 /* الشرح يظهر بعد المحاولة الصحيحة، أو بعد محاولتين خاطئتين */
-let miss=0;const tryIt=(ok,msg,btn)=>{answer(ok,msg,btn);why.hidden=!ok&&++miss<2};
+let miss=0;const tryIt=(ok,msg,btn)=>{answer(ok,msg,btn);};
 if(q.n){const x=el('input',''),go=el('button','go','تحقق');x.inputMode='decimal';x.setAttribute('aria-label','إجابتك');go.onclick=()=>{const v=x.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').trim();if(v)tryIt(+v==q.n,q.e)};o.append(x,go)}
 else q.o.map((c,j)=>[c,j,Math.random()]).sort((a,b)=>a[2]-b[2]).forEach(([c,j])=>{const t=el('button','',c[0]);t.onclick=()=>tryIt(!j,c[1],t);o.append(t)});
 hb.onclick=()=>{const h=el('p','',`${k+1}. ${q.h[k++]}`);hs.append(h);math(h);hb.textContent='التلميح التالي';hb.hidden=k==q.h.length};
 if(C[i])app.append(el('h2','',`الدرس ${C[i][0]}`),el('div','box rule',`<b>الفكرة الأساسية</b><p>${C[i][1]}</p>`));b.append(o,m,hb,hs,why);app.append(b);if(done.has('q'+i)){m.textContent='✅ حللته سابقاً';why.hidden=false}});
-[['$-185$','ZQR'],['$\\sqrt{95}$','IR'],['$-\\frac{6}{7}$','QR'],['$5$','NWZQR']].forEach(([n,s])=>{const b=el('button','',n);b.onclick=()=>document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('lit',s.includes(x.dataset.s)));chips.append(b)});
 const L={'الفصل 1: الدوال والمتباينات':['خصائص الأعداد الحقيقية','العلاقات والدوال','دوال خاصة','تمثيل المتباينات','أنظمة المتباينات','البرمجة الخطية'],'الفصل 2: المصفوفات':['مقدمة','العمليات','الضرب','المحددات وكرامر','النظير الضربي'],'الفصل 3: كثيرات الحدود':['الأعداد المركبة','القانون العام والمميز','العمليات','القسمة','دوال كثيرات الحدود','حل المعادلات','الباقي والعوامل','الجذور والأصفار'],'الفصل 4: الدوال العكسية والجذرية':['العمليات على الدوال','الدوال العكسية','الجذر التربيعي','الجذر النوني','العبارات الجذرية','الأسس النسبية','المعادلات الجذرية']};
 Object.entries(L).forEach(([c,a],i)=>path.innerHTML+=`<p><b>${c}</b></p>`+a.map((n,j)=>`<div class="m">${i+1}-${j+1} ${n} ${1?'✅ متاح':'(قريباً)'}</div>`).join(''));
 paint();math(document.body);
 try{const v=localStorage.getItem('mdr-th');if(v)document.documentElement.dataset.theme=v}catch(e){}
 th.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
 </script>
+<script src="math-deep.js"></script><link rel="stylesheet" href="khan.css"><script src="../js/math/engine.js"></script><script src="../js/math/graph.js"></script><script src="../js/math/curriculum.js"></script><script src="../js/math/content.js"></script><script src="../js/math/skills.js"></script><script src="../js/math/lessons/a1-0.js"></script><script src="../js/math/lessons/a1-1.js"></script><script src="../js/math/lessons/a1-2.js"></script><script src="../js/math/lessons/a1-3.js"></script><script src="../js/math/lessons/a1-4.js"></script><script src="../js/math/lessons/a1-5.js"></script><script src="../js/math/lessons/a1-6.js"></script><script src="../js/math/lessons/a1-7.js"></script><script src="../js/math/lessons/a1-8.js"></script><script src="../js/math/lessons/a1-ch2.js"></script><script src="../js/math/lessons/a1-ch3.js"></script><script src="../js/math/lessons/a1-ch4.js"></script><script src="../js/math/lessons/a1-zfig.js"></script><script src="../js/math/lessons/a1-zz-deep1.js"></script><script src="../js/math/lessons/a1-zz-deep2.js"></script><script src="../js/math/lessons/a1-zz-deep3.js"></script><script src="../js/math/lessons/a1-zz-deep4.js"></script><script src="../js/math/lessons/a3-deep.js"></script><script src="../js/math/lessons/a4-deep.js"></script><script src="../js/math/lessons/b1.js"></script><script src="../js/math/lessons/b2.js"></script><script src="../js/math/lessons/b3.js"></script><script src="../js/math/lessons/b9-deep1.js"></script><script src="../js/math/lessons/b9-deep2.js"></script><script src="../js/math/lessons/b9-deep3.js"></script><script src="../js/math/lessons/b9-deep4.js"></script><script src="../js/math/lessons/1-1.js"></script><script src="../js/math/lessons/1-2.js"></script><script src="../js/math/lessons/1-3.js"></script><script src="../js/math/lessons/1-4.js"></script><script src="../js/math/lessons/1-5.js"></script><script src="../js/math/lessons/1-6.js"></script><script src="../js/math/lessons/2-1.js"></script><script src="../js/math/lessons/2-2.js"></script><script src="../js/math/lessons/2-3.js"></script><script src="../js/math/lessons/2-4.js"></script><script src="../js/math/lessons/2-5.js"></script><script src="../js/math/lessons/3-1.js"></script><script src="../js/math/lessons/3-2.js"></script><script src="../js/math/lessons/3-3.js"></script><script src="../js/math/lessons/3-4.js"></script><script src="../js/math/lessons/3-5.js"></script><script src="../js/math/lessons/3-6.js"></script><script src="../js/math/lessons/3-7.js"></script><script src="../js/math/lessons/3-8.js"></script><script src="../js/math/lessons/4-1.js"></script><script src="../js/math/lessons/4-2.js"></script><script src="../js/math/lessons/4-3.js"></script><script src="../js/math/lessons/4-4.js"></script><script src="../js/math/lessons/4-5.js"></script><script src="../js/math/lessons/4-6.js"></script><script src="../js/math/lessons/4-7.js"></script><script src="../js/math/lessons/a1-t2.js"></script><script src="../js/math/lessons/a1-t2-deep1.js"></script><script src="../js/math/lessons/a1-t2-ch7.js"></script><script src="../js/math/lessons/a1-t2-ch8.js"></script><script src="../js/math/lessons/b2-t2-ch5.js"></script><script src="../js/math/lessons/b2-t2-ch6.js"></script><script src="../js/math/lessons/b2-t2-ch7.js"></script><script src="../js/math/lessons/b2-t2-ch8.js"></script><script src="khan.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="../js/math/config.js"></script>
 <script src="../js/math/db.js"></script>
