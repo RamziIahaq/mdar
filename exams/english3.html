@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إنجليزي ثالث ثانوي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap"><style>
+:root{--bg:#070a12;--bg2:#0e1322;--c:rgba(18,24,40,.65);--t:#eef1f8;--m:#a7afc4;--g:#f3c64f;--ok:#123d2b;--no:#4a1c26;--l:rgba(212,175,55,.22);color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f3ee;--bg2:#e9ecf5;--c:rgba(255,255,255,.75);--t:#10162a;--m:#4c546b;--g:#8a6a0f;--ok:#d5f2df;--no:#ffdcdc;--l:rgba(138,106,15,.28);color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--t);font:17px/1.85 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;background:radial-gradient(60% 45% at 90% 0,rgba(212,175,55,.2),transparent 70%),radial-gradient(50% 45% at 0 60%,rgba(70,100,200,.18),transparent 70%),linear-gradient(var(--bg),var(--bg2)) var(--bg);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background:repeating-radial-gradient(ellipse 130% 80% at 50% -20%,transparent 0 109px,var(--l) 110px,transparent 111px)}
+main{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;gap:8px}header a{color:var(--t);text-decoration:none}
+h1{text-align:center;font-size:clamp(34px,10vw,54px);margin:18px 0 8px;line-height:1.4;color:transparent;background:linear-gradient(100deg,var(--g) 35%,#fff1bd 50%,var(--g) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:s 6s linear infinite}
+@keyframes s{from{background-position:100% 0}to{background-position:-66.6% 0}}@media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{color:var(--g);margin:28px 0 8px;font-size:21px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:10px 0;backdrop-filter:blur(16px)}nav button{flex:1;padding-inline:4px}
+button,header a{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--g);box-shadow:0 6px 22px -8px var(--g)}
+nav .on,.go{background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700}
+.box{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 14px 40px -18px #000a}
+.en{direction:ltr;text-align:left}.m{color:var(--m);font-size:15px}
+.w{cursor:pointer}.w b{font-size:20px;color:var(--g)}.hide .w:not(.show) .d{visibility:hidden}.known{border-color:#3fbf7f}
+.rule{border-inline-start:5px solid var(--g)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;margin-top:8px}.right{background:var(--ok)}.wrong{background:var(--no)}
+progress{width:100%;accent-color:#d4af37}
+.row{padding:14px 0;border-bottom:1px solid var(--l)}.row:last-child{border:0}
+.when{font-weight:700;font-size:18px}.f{margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--g);text-align:center;font-weight:700;font-size:18px;unicode-bidi:isolate}
+mark{background:#f3c64f;color:#10131f;border-radius:6px;padding:0 6px}.ex{text-align:center;color:var(--m)}.ex b{color:var(--g);text-decoration:underline}
+nav button{font-size:14px;line-height:1.4}
+</style></head><body><main>
+<header><a href="../index.html#finals3">الاختبارات النهائية ←</a><button id="th">المظهر</button></header><h1>إنجليزي ثالث ثانوي</h1>
+<nav><button data-t="0" class="on">المعاني</button><button data-t="1">القواعد والأسئلة</button><button data-t="2">المقالي</button><button data-t="4">القطعة</button><button data-t="3">اختبار</button></nav>
+<section id="s0"><button id="h">اختبر نفسك (إخفاء المعاني)</button> <span class="m">اضغط الكلمة يطلع معناها</span><div class="box rule"><b>الخلاصة:</b> احفظ معاني المفردات، وقواعد: do للتأكيد، used to، for، another، أدوات الربط، المقارنة. المقالي: عرّف بنفسك، أو قارن بين شخصين. والقطع ثلاث: الفضاء، زارا، التمساح.</div><div id="words"></div></section>
+<section id="s1" hidden><div class="box">صح: <b id="ok">0</b> من <b id="tot"></b> <progress id="pg" value="0"></progress><button id="miss">أغلاطي فقط</button> <button id="reset">إعادة</button></div><div id="quiz"></div></section>
+<section id="s2" hidden></section>
+<section id="s4" hidden><div class="box rule en"><h2>Space tourism</h2><p>Things that seem to be impossible often become commonplace with the passing of time. Some people are predicting that will happen with space tourism in the next decade or two. At the moment, space tourism is only a possibility for incredibly wealthy. In 2001, American multi-millionaire Dennis Tito paid $20 million to become the first space tourist. After eight months of rigorous training, Tito traveled aboard a Russian capsule that was launched by an American Company called Space Adventure. He spent seven days aboard the international space station. There are several companies investing millions of dollars in space tourism. Their goal is to lower launch costs to make it possible for an average person to buy a ticket to space. Virgin Galactic, a British company owned by Richard Branson's Virgin Group has been working on sending people into space for years. When the aircraft is shown to be safe, Virgin Galactic will begin their flights, although tickets are steep $160,000 amazingly , the first year of flights has already been booked.</p></div><div class="box"><b>ملخصها:</b> الأشياء اللي تبان مستحيلة تصير عادية مع الوقت. السياحة الفضائية الحين للأغنياء بس. دنيس تيتو دفع 20 مليون وصار أول سائح فضاء بعد 8 شهور تدريب، وقعد 7 أيام في المحطة. شركات مثل Virgin Galactic تبغى ترخّص الرحلات.</div><div class="box rule en"><h2>Zara</h2><p>Amancio Ortega is founder and chairman of a company that owns many stores including the enormously popular international clothing store Zara. Now Spain's richest man, Ortega is the son of a railroad worker and had no formal higher education. When Ortega was 13, he worked as a delivery boy for a shirtmaker. He began making clothing in his living room. Zara gained a reputation of selling fashion at reasonable prices. Today , Ortega's company has more than 2850 stores in 88 countries.</p></div><div class="box"><b>ملخصها:</b> أمانسيو أورتيغا مؤسس زارا وأغنى رجل في إسبانيا. ما عنده تعليم عالي، واشتغل موصّل عند خياط وعمره 13، وبدأ يخيط في صالة بيته. شركته فيها أكثر من 2850 محل في 88 دولة.</div><div class="box rule en"><h2>The plover and the crocodile</h2><p>One of the most visually surprising examples of symbiosis occurs between the plover bird and the crocodile. When a plover bird is nearby the crocodile will open its mouth to invite it inside. The bird will get inside and surprisingly the crocodile normally known for its aggression does not snap its mouth shut. Instead it remains still and the bird will eat the small pieces of meat stuck between the crocodile's teeth. In doing so the bird will have an easy meal and the crocodile will have its teeth cleaned.</p></div><div class="box"><b>ملخصها:</b> مثال على التعايش: التمساح يفتح فمه لطائر الزقزاق، فيدخل ويأكل بقايا اللحم بين أسنانه. الطائر ياخذ وجبة سهلة، والتمساح تتنظف أسنانه.</div><div class="box">صح: <b id="pok">0</b> من <b id="ptot"></b> <button id="preset">إعادة</button></div><div id="pq"></div></section>
+<section id="s3" hidden><div class="box">15 سؤال عشوائي مثل جو الاختبار. <button class="go" id="start">ابدأ</button></div><div id="exam"></div></section>
+</main>
+<script>
+const W=`#المفردات
+legendary|أسطوري|very famous
+prominent|بارز ومعروف|well known and important
+philanthropist|محسن، فاعل خير|a person who gives money to help others
+my cup of tea|الشي اللي أحبه|something I like
+going around in circles|ألف وأدور بدون نتيجة|making no progress
+no sweat|ولا يهمك، سهل|no problem
+mind it|يضايقني|be bothered by it
+hurdle|عائق|a difficulty
+hassle-free|بدون تعب وإزعاج|easy, without trouble
+impoverished|فقيرة|very poor
+predators|مفترسات|animals that hunt others
+fearsome|مخيف|causing great fear
+cash|فلوس نقدية|money
+take out|أكل سفري|food to eat at home
+#العلوم والفضاء
+prestigious|مرموقة|highly respected
+animated|رسوم متحركة|made with cartoons
+solar|شمسي|of the sun
+delusion|وهم|a false belief
+mansion|قصر|a very big house
+commonplace|شي عادي ومنتشر|usual
+rigorous|شاق ودقيق|very hard
+steep|غالي مرة|very expensive
+reputation|سمعة|what people think about someone`;
+words.innerHTML=W.split('\n').map(l=>{if(l[0]=='#')return`<h2>${l.slice(1)}</h2>`;const[a,b,c]=l.split('|');return`<div class="box w"><b dir="ltr">${a}</b><div class="d">${b}<div class="m en">= ${c}</div></div></div>`}).join('');
+words.onclick=e=>e.target.closest('.w')?.classList.toggle('show');
+h.onclick=()=>{const x=s0.classList.toggle('hide');h.textContent=x?'أظهر المعاني':'اختبر نفسك (إخفاء المعاني)';document.querySelectorAll('.show').forEach(e=>e.classList.remove('show'))};
+
+/* القاعدة تبدأ بـ # ، والسؤال: الجملة|الخيارات|الصح|السبب */
+const Q=`#1. المفردات|اقرأ الجملة وحدد الكلمة اللي تناسب معناها.
+He is a ___ football player.|legendary,impoverished,solar,steep|legendary|لاعب أسطوري
+Cooking is not ___.|my cup of tea,no sweat,cash,hurdle|my cup of tea|يعني ما أحبه
+My professor is a ___ economist.|prominent,fearsome,animated,abrupt|prominent|اقتصادي بارز
+Sulaiman Al Rajhi is a great ___ and businessman.|philanthropist,predator,mansion,hurdle|philanthropist|محسن ورجل أعمال
+I don't know what to do. I am ___ about it.|going around in circles,taking out,mind it,no sweat|going around in circles|ما وصلت لحل
+The charity builds schools in ___ areas.|impoverished,prestigious,legendary,solar|impoverished|مناطق فقيرة
+I used public transportation and I really don't ___.|mind it,hurdle,cash,delusion|mind it|ما يضايقني
+Establishing the bank was not ___ free.|hassle,cash,sweat,span|hassle|hassle-free = بدون تعب
+Nobel Prize is the most ___ award a scientist can win.|prestigious,animated,abrupt,fearsome|prestigious|جائزة مرموقة
+The sun is at the center of our ___ system.|solar,eclipse,gravity,orbit|solar|النظام الشمسي
+___ can sometimes be a symptom of mental instability.|Delusion,Capture,Prominent,Orbit|Delusion|الوهم
+In the future, scientists want to ___ hotels in space.|build,mansion,earth,orbit|build|يبنون
+Toy Story is an example of an ___ film.|animated,abrupt,altered,impoverished|animated|فيلم رسوم متحركة
+The most important element of a detective story is the ___.|hero,span,ran,gas|hero|البطل
+The sun was formed by thick clouds of dust and ___.|gas,moon,space,cash|gas|غبار وغاز
+#2. التأكيد|do / does / did قبل الفعل المجرد للتأكيد.
+He ___ need to find a job soon.|do,does,did,doing|does|مع he نستخدم does
+I ___ enjoy his company.|does,do,did,am|do|مع I نستخدم do
+#3. الماضي والمضارع|used to للعادة القديمة. for للمدة. usually مع المضارع البسيط و today مع المستمر.
+He ___ live in a mansion.|use,used to,uses,using|used to|كان يعيش
+Hamad has had the same TV ___ 15 years.|since,for,but,at|for|15 years مدة
+Bader ___ takeout but today he is cooking.|usually eats,usually eat,is usually ate,eating|usually eats|عادة ومفرد
+Bader usually eats takeout but today he ___ dinner.|cook,is cooking,cooked,cooks|is cooking|today: الحين
+#4. another و other|another + مفرد (واحد ثاني). other + جمع أو اسم.
+That was a good cup of coffee. I think I will have ___.|other,another,others,the others|another|كوب واحد ثاني
+#5. أدوات الربط|either...or و neither...nor و unless = إذا ما.
+Bruno has both a sore throat ___ a fever.|or,nor,and,but|and|both ... and
+She drinks either tea ___ coffee.|nor,or,but,and|or|either ... or
+We like neither fast food ___ pizza.|or,nor,and,but|nor|neither ... nor
+___ I study hard, I won't get top marks.|If,Unless,When,Because|Unless|إذا ما ذاكرت
+#6. المقارنة والتفضيل|مقارنة: er + than. تفضيل: the + est.
+The cheetah is the ___ animal on land.|fast,faster,fastest,more fast|fastest|the = تفضيل
+Goldfish is ___ than Clownfish.|tall,tallest,taller,more tall|taller|than = مقارنة`;
+let n=0,score=0;
+quiz.innerHTML=Q.split('\n').map(l=>{const p=l.split('|');if(l[0]=='#')return`<h2>${p[0].slice(1)}</h2><div class="box rule">${p[1]}</div>`;n++;return`<div class="box q" data-a="${p[2]}"><div class="en">${p[0]}</div><div class="opts">${p[1].split(',').sort(()=>Math.random()-.5).map(o=>`<button>${o}</button>`).join('')}</div><div class="m" hidden>${p[3]}</div></div>`}).join('');
+tot.textContent=n;
+quiz.onclick=e=>{const b=e.target.closest('.opts button'),q=b?.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;const good=b.textContent==q.dataset.a;if(good)ok.textContent=++score;else b.className='wrong';q.querySelectorAll('.opts button').forEach(x=>{if(x.textContent==q.dataset.a)x.className='right'});q.querySelector('.m').hidden=false};
+reset.onclick=()=>{score=0;ok.textContent=0;quiz.querySelectorAll('.q').forEach(q=>{delete q.dataset.d;q.querySelector('.m').hidden=true;q.querySelectorAll('button').forEach(b=>b.className='')})};
+const E=[["About Myself", "My name is Sara. I am 17 years old and I live in Abha. I am in the third year of high school. I like reading and playing sports. In the future, I want to be a doctor to help people.", "اسمي سارة، عمري 17 وأسكن أبها. أنا في ثالث ثانوي. أحب القراءة والرياضة. أبغى أصير دكتورة أساعد الناس."], ["Two Friends", "Ahmed and Ali have been close friends since elementary school. They have many things in common. Both of them study hard and want to get high marks. They are sociable and like to play football. However, they have some differences. Ahmed likes fast food, whereas Ali likes healthy food. Ali wants to be a football player, but Ahmed wants to be a doctor. In spite of their differences, they get along well and enjoy their friendship.", "أحمد وعلي أصحاب من الابتدائي. بينهم أشياء مشتركة: يذاكرون ويبغون درجات عالية واجتماعيين ويحبون الكورة. لكن فيه اختلافات: أحمد يحب الأكل السريع وعلي يحب الصحي. علي يبغى يصير لاعب وأحمد دكتور. ومع ذلك متفاهمين ومبسوطين بصداقتهم."]];
+s2.innerHTML='<p class="m">احفظه جملة جملة، بعدها اضغط «سمّع» وقله من راسك. الكلمة المخفية تطلع لو ضغطتها.</p>'+E.map(([t,a,b])=>`<div class="box essay"><h2 class="en">${t}</h2><p class="en">${a.split(' ').map(w=>`<span>${w}</span>`).join(' ')}</p><p class="m">${b}</p><button>سمّع</button></div>`).join('');
+let lv=new WeakMap();
+s2.insertAdjacentHTML('afterbegin','<div class="box" id="me"><b>اكتب تعريفك</b><p class="m">عبّي بالإنجليزي ويطلع لك تعريف قصير وصحيح.</p>'+[['n','الاسم: Sara'],['a','العمر: 17'],['c','المدينة: Abha'],['h','الهواية (اسم أو فعل ing): reading'],['j','وظيفة المستقبل: doctor']].map(([k,p])=>`<input data-k="${k}" placeholder="${p}" dir="auto" style="width:100%;margin:4px 0;padding:10px;font:inherit;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--t)">`).join('')+'<button class="go">اكتب لي</button><p class="en" id="out"></p></div>');
+me.querySelector('button').onclick=()=>{const v={};me.querySelectorAll('input').forEach(i=>v[i.dataset.k]=i.value.trim());const o=document.getElementById('out');
+if(Object.values(v).some(x=>!x||!/^[A-Za-z0-9 '-]+$/.test(x))){o.textContent='عبّي كل الخانات بالإنجليزي';return}
+const cap=x=>x.replace(/\b[a-z]/g,c=>c.toUpperCase()),j=v.j.toLowerCase().replace(/^an? /,'');
+o.textContent=`My name is ${cap(v.n)}. I am ${v.a} years old and I live in ${cap(v.c)}. I am in the third year of high school. I like ${v.h.toLowerCase()}. In the future, I want to be ${/^[aeiou]/.test(j)?'an':'a'} ${j}.`};
+
+s2.onclick=e=>{const box=e.target.closest('.essay');if(!box)return;const sp=[...box.querySelectorAll('span')];if(e.target.tagName=='SPAN')e.target.style.opacity=1;else if(e.target.tagName=='BUTTON'){const k=((lv.get(box)||0)+1)%3;lv.set(box,k);sp.forEach((x,i)=>x.style.opacity=k==2||(k==1&&i%2)?.04:1);e.target.textContent=['سمّع','أصعب','أظهر الكل'][k]}};
+/* القواعد: كل سطر = متى|المعادلة|مثال (الجواب بين نجمتين) */
+const RU=`إذا الفراغ في جملة مفردات|اقرأ الجملة كاملة ثم اختر المعنى|a *legendary* player.
+#للتأكيد إنه فعلاً يسوي الشي|do / does / did + [verb]|He *does need* help.
+#عادة قديمة|used to + [verb]|I *used to* play.
+مدة|for + period|*for* 15 years
+اليوم شي مختلف عن العادة|am / is / are + [verb + ing]|Today I am *cooking*.
+#واحد ثاني|another + singular|*another* cup
+#الاثنين|both A and B|both tea *and* milk
+واحد منهم|either A or B|either tea *or* milk
+ولا واحد|neither A nor B|neither tea *nor* milk
+إذا ما|unless + [present]|*Unless* you study, you will fail.
+#مقارنة بين اثنين|adjective + er + than|Ali is *taller* than me.
+الأفضل بين الكل|the + adjective + est|the *fastest* car`.split('\n');
+let gi=-1;const G=[];RU.forEach((l,i)=>{if(i==0||l[0]=='#'){G.push([]);gi++}G[gi].push(l.replace(/^#/,'').split('|'))});
+quiz.querySelectorAll('.rule').forEach((r,i)=>{r.innerHTML=G[i].map(([w,f,x])=>`<div class="row"><div class="when">${w}</div><div class="f" dir="ltr">${f.replace(/\[(.*?)\]/g,'<mark>$1</mark>')}</div><div class="ex" dir="ltr">${x.replace(/\*(.*?)\*/,'<b>$1</b>')}</div></div>`).join('')});
+quiz.insertAdjacentHTML('afterbegin','<div class="box"><b>مفتاح الرموز</b><br><bdi>verb</bdi> = الفعل بشكله الأصلي<br><bdi>present</bdi> = مضارع<br><bdi>past</bdi> = ماضي (التصريف الثاني)<br><bdi>past participle</bdi> = التصريف الثالث</div>');
+pg.max=n;quiz.addEventListener('click',()=>pg.value=quiz.querySelectorAll('[data-d]').length);
+let only=false;miss.onclick=()=>{only=!only;quiz.querySelectorAll('.q').forEach(q=>q.hidden=only&&!q.querySelector('.wrong'));miss.textContent=only?'كل الأسئلة':'أغلاطي فقط'};
+reset.addEventListener('click',()=>{pg.value=0;only=true;miss.onclick()});
+start.onclick=()=>{const all=[...quiz.querySelectorAll('.q')].sort(()=>Math.random()-.5).slice(0,15);let c=0,d=0;exam.innerHTML='<div class="box" id="res">جاوب على الكل وتطلع درجتك</div>';all.forEach(q=>{const x=q.cloneNode(true);x.hidden=false;delete x.dataset.d;x.querySelector('.m').hidden=true;x.querySelectorAll('button').forEach(b=>b.className='');x.onclick=e=>{const b=e.target.closest('button');if(!b||x.dataset.d)return;x.dataset.d=1;d++;if(b.textContent==x.dataset.a)c++;else b.className='wrong';x.querySelectorAll('button').forEach(y=>{if(y.textContent==x.dataset.a)y.className='right'});x.querySelector('.m').hidden=false;res.textContent=d==15?`درجتك ${c} من 15`:`جاوبت ${d} من 15`};exam.append(x)});start.textContent='اختبار جديد'};
+words.querySelectorAll('.w').forEach(w=>w.insertAdjacentHTML('beforeend','<button class="k">حفظتها</button>'));
+words.addEventListener('click',e=>{if(e.target.matches('.k'))e.target.parentNode.classList.toggle('known')});
+try{const v=localStorage.getItem('mdr-th');if(v)document.documentElement.dataset.theme=v}catch(e){}
+th.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme=='light'?'dark':'light';try{localStorage.setItem('mdr-th',R.dataset.theme)}catch(e){}};
+/* القطعة: السؤال|الخيارات|الصح|السبب */
+const P=`#Space tourism
+The first space tourist paid ___.|$20 million,$160000,$8 million,$2 million|$20 million|paid $20 million
+Virgin Galactic is owned by ___.|Richard Branson's group,Dennis Tito,Space Adventures,a Russian company|Richard Branson's group|Virgin Group
+Tito spent ___ aboard the space station.|seven days,eight months,one year,two days|seven days|seven days
+The word commonplace means ___.|usual,unusual,space,expensive|usual|شي عادي
+Dennis Tito spent eight months in rigorous training.|True,False|True|eight months of rigorous training
+The first space tourist was Richard Branson.|True,False|False|الأول Dennis Tito
+Virgin Galactic is an American company.|True,False|False|بريطانية
+Several companies invest millions of dollars in space tourism.|True,False|True|investing millions
+Virgin Galactic tickets are $160000.|True,False|True|steep $160000
+Virgin Galactic is struggling to book its first year of flights.|True,False|False|انحجزت كلها
+#Zara
+Amancio Ortega's famous store is ___.|Zara,Virgin,Galactic,Adventure|Zara|store Zara
+Ortega's company has more than ___ stores.|2850,88,13,285|2850|في 88 دولة
+At 13 Ortega worked as ___.|a delivery boy,a railroad worker,a pilot,a manager|a delivery boy|for a shirtmaker
+He began making clothing in his ___.|living room,school,store,garage|living room|living room
+Ortega had no formal higher education.|True,False|True|no formal higher education
+The closest choice to reputation is ___.|famous,rich,poor|famous|المعنى الدقيق: سمعة
+#The plover and the crocodile
+What does the bird do for the crocodile?|cleans its teeth,builds its home,hunts for it,guards its eggs|cleans its teeth|teeth cleaned
+What does the bird get in return?|an easy meal,a new home,money,water|an easy meal|easy meal
+The crocodile closes its mouth and eats the bird.|True,False|False|does not snap its mouth shut
+The bird will not get inside the crocodile's mouth.|True,False|False|The bird will get inside`;
+let pn=0,ps=0;
+pq.innerHTML=P.split('\n').map(l=>{if(l[0]=='#')return`<h2 class="en">${l.slice(1)}</h2>`;const[t,o,a,w]=l.split('|');pn++;let c=o.split(',');if(a!='True'&&a!='False')c.sort(()=>Math.random()-.5);return`<div class="box q" data-a="${a}"><div class="en">${t}</div><div class="opts">${c.map(x=>`<button>${x}</button>`).join('')}</div><div class="m" hidden>${w}</div></div>`}).join('');
+ptot.textContent=pn;
+pq.onclick=e=>{const b=e.target.closest('.opts button'),q=b?.closest('.q');if(!q||q.dataset.d)return;q.dataset.d=1;if(b.textContent==q.dataset.a)pok.textContent=++ps;else b.className='wrong';q.querySelectorAll('.opts button').forEach(x=>{if(x.textContent==q.dataset.a)x.className='right'});q.querySelector('.m').hidden=false};
+preset.onclick=()=>{ps=0;pok.textContent=0;pq.querySelectorAll('.q').forEach(q=>{delete q.dataset.d;q.querySelector('.m').hidden=true;q.querySelectorAll('button').forEach(b=>b.className='')})};
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t==null)return;[s0,s1,s2,s3,s4].forEach((s,i)=>s.hidden=i!=t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));scrollTo(0,0)};
+</script><style>.lk{display:none!important}.shut{opacity:.45}.gate{position:sticky;bottom:8px;z-index:3;border-color:var(--g);background:var(--bg2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.gate progress{width:100%}
+#toast{position:fixed;inset-inline:16px;bottom:24px;z-index:20;text-align:center;background:linear-gradient(135deg,#f3c64f,#d4af37);color:#10131f;font-weight:700;border-radius:16px;padding:14px}</style>
+<script>(()=>{
+const PAGE='english3',KEY='mdr-lock-'+PAGE,nav=[...document.querySelectorAll('nav button')];
+let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const units=[];let final,eng=PAGE=='english3';
+if(eng){let u;[...quiz.children].forEach(e=>{if(e.tagName=='H2'){u={name:e.textContent,head:e,els:[],qs:[]};units.push(u)}else if(u){u.els.push(e);if(e.classList.contains('q'))u.qs.push(e)}});final=nav[4]}
+else{const S=[...app.children];const [idx,last]={chemistry:[[0,1,2,3,4,5,6],7],biology:[[0,1,2,3,4],6],physics:[[1,2,3],4]}[PAGE];
+idx.forEach(i=>units.push({name:nav[i].textContent,btn:nav[i],box:S[i],qs:[...S[i].querySelectorAll(':scope>.q')]}));final=nav[last]}
+const key=(u,q)=>u+'|'+q.firstElementChild.textContent+'|'+q.dataset.a;
+const good=q=>('ok'in q.dataset||'d'in q.dataset)&&!q.querySelector('.wrong');
+const left=i=>units[i].qs.filter((q,j)=>!done.has(key(i,q))).length;
+const open=i=>units.slice(0,i).every((u,j)=>!left(j));
+let toastT;const toast=m=>{document.getElementById('toast')?.remove();const d=document.createElement('div');d.id='toast';d.textContent=m;document.body.append(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),3500)};
+const why=i=>{const j=units.findIndex((u,k)=>left(k));return `🔒 مقفل. خلّص «${units[j].name.replace('🔒 ','')}» كله صح أول، باقي ${left(j)}`};
+units.forEach((u,i)=>{const g=document.createElement('div');g.className='box gate';g.innerHTML='<b></b><button>أعد الغلط</button><progress></progress>';u.gate=g;
+if(eng){(u.els[u.els.length-1]).after(g);u.els.push(g)}else u.box.append(g);
+g.querySelector('button').onclick=()=>{const w=u.qs.filter(q=>q.querySelector('.wrong'));w.forEach(q=>{delete q.dataset.ok;delete q.dataset.d;q.querySelectorAll('button').forEach(b=>b.classList.remove('wrong','right'));q.querySelectorAll('.why,:scope>.m').forEach(x=>x.hidden=true)});if(w.length){w[0].hidden=false;w[0].scrollIntoView({block:'center'})}else toast('ما عندك أغلاط هنا')}});
+let was=units.map((u,i)=>open(i)),finalWas=units.every((u,i)=>!left(i));
+function paint(say){units.forEach((u,i)=>{const o=open(i),n=u.qs.length,r=n-left(i);
+u.gate.querySelector('b').textContent=r==n?'✅ خلصت هذا الجزء كامل':`صح ${r} من ${n} · باقي ${n-r} وينفتح اللي بعده`;const p=u.gate.querySelector('progress');p.max=n;p.value=r;
+if(eng){u.els.forEach(e=>e.classList.toggle('lk',!o));u.head.textContent=(o?'':'🔒 ')+u.name}else{u.btn.classList.toggle('shut',!o);u.btn.textContent=(o?'':'🔒 ')+u.name}
+if(say&&o&&!was[i])toast(`🎉 انفتح «${u.name}»`);was[i]=o});
+const all=units.every((u,i)=>!left(i));final.classList.toggle('shut',!all);if(say&&all&&!finalWas)toast('🏆 خلصت الكل، انفتح الاختبار');finalWas=all}
+nav.forEach(b=>b.addEventListener('click',e=>{const i=units.findIndex(u=>u.btn==b);if((b==final&&!finalWas)||(i>0&&!open(i))){e.stopImmediatePropagation();toast(why())}},true));
+units.forEach((u,i)=>u.qs.forEach(q=>{if(done.has(key(i,q)))[...q.querySelectorAll('.opts button')].find(b=>b.textContent==q.dataset.a)?.click()}));
+document.addEventListener('click',e=>{const q=e.target.closest('.q');if(!q)return;const i=units.findIndex(u=>u.qs.includes(q));if(i<0||!good(q))return;done.add(key(i,q));try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}paint(true)});
+paint(false);
+})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/math/config.js"></script>
+<script src="../js/math/db.js"></script>
+<script src="../js/exam-gate.js"></script>
+</body></html>
